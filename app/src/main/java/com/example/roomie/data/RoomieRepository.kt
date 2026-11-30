@@ -7,8 +7,9 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 
 /**
- * Everything the screens read and do, as one [RoomieState]. [FakeRoomieRepository] implements it
- * with in-memory demo data; see `FakeDataModule`.
+ * Everything the screens read and do, as one [RoomieState]. Two implementations:
+ * [FakeRoomieRepository] (in memory, seeded demo data) and [RemoteRoomieRepository] (the Roomie
+ * backend). `roomie.fakeData` in `local.properties` picks between them; see `RepositoryModule`.
  *
  * Calls that return nothing apply their change as soon as the data source confirms it. If one
  * fails, a one-line explanation arrives on [messages] instead.
