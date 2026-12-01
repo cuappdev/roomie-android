@@ -224,6 +224,7 @@ private fun HomeBoard(notes: List<NoteItem>, more: Int, onOpenBoard: () -> Unit,
                                     tilt = tiltFor(StickySize.Small, r * 3 + c),
                                     onClick = { onOpenNote(item.note.id) },
                                 )
+
                                 c < row.size -> MoreNotesStack(more, onOpenBoard)
                             }
                         }
