@@ -79,36 +79,7 @@ internal fun WeekPicker(
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .height(24.dp)
-                .clickable(
-                    role = Role.Button,
-                    onClickLabel = if (expanded) {
-                        stringResource(
-                            R.string.cd_chores_show_week,
-                        )
-                    } else {
-                        stringResource(R.string.cd_chores_show_month)
-                    },
-                    onClick = onToggleExpanded,
-                )
-                .padding(end = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                week.weekRangeLabel(),
-                style = RoomieType.input.copy(fontWeight = FontWeight.Medium, color = BrandBrown, lineHeight = 20.sp),
-                modifier = Modifier.weight(1f),
-            )
-            Icon(
-                painterResource(if (expanded) R.drawable.ic_chevron_up_small else R.drawable.ic_chevron_down_small),
-                null,
-                Modifier.size(16.dp),
-                tint = Color.Unspecified,
-            )
-        }
+        WeekHeader(week, expanded, onToggleExpanded)
         if (expanded) {
             RoomieInlineCalendar(
                 selected = today,
@@ -123,32 +94,7 @@ internal fun WeekPicker(
         } else {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 ChoreRules.weekDays(week).forEach { day ->
-                    val isToday = day == today
-                    Column(
-                        Modifier
-                            .weight(1f)
-                            .height(60.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(if (isToday) TodayFill else DayFill),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
-                    ) {
-                        Text(
-                            day.dayOfWeek.getDisplayName(TextStyle.NARROW, currentLocale()),
-                            style = RoomieType.rowMeta.copy(
-                                color = if (isToday) Surface else TextSecondary,
-                                lineHeight = 16.sp,
-                            ),
-                        )
-                        Text(
-                            day.dayOfMonth.toString(),
-                            style = RoomieType.input.copy(
-                                fontWeight = FontWeight.Medium,
-                                color = if (isToday) Surface else TextPrimary,
-                                lineHeight = 20.sp,
-                            ),
-                        )
-                    }
+                    DayCell(day, isToday = day == today, Modifier.weight(1f))
                 }
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -167,6 +113,58 @@ internal fun WeekPicker(
                 )
             }
         }
+    }
+}
+
+/** The week's date range with a chevron; tapping it switches between the week strip and the month. */
+@Composable
+private fun WeekHeader(week: LocalDate, expanded: Boolean, onToggleExpanded: () -> Unit) {
+    val toggleLabel = stringResource(if (expanded) R.string.cd_chores_show_week else R.string.cd_chores_show_month)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(24.dp)
+            .clickable(role = Role.Button, onClickLabel = toggleLabel, onClick = onToggleExpanded)
+            .padding(end = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            week.weekRangeLabel(),
+            style = RoomieType.input.copy(fontWeight = FontWeight.Medium, color = BrandBrown, lineHeight = 20.sp),
+            modifier = Modifier.weight(1f),
+        )
+        Icon(
+            painterResource(if (expanded) R.drawable.ic_chevron_up_small else R.drawable.ic_chevron_down_small),
+            null,
+            Modifier.size(16.dp),
+            tint = Color.Unspecified,
+        )
+    }
+}
+
+/** One day in the week strip: weekday letter over the date, filled brown when it's today. */
+@Composable
+private fun DayCell(day: LocalDate, isToday: Boolean, modifier: Modifier = Modifier) {
+    Column(
+        modifier
+            .height(60.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(if (isToday) TodayFill else DayFill),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+    ) {
+        Text(
+            day.dayOfWeek.getDisplayName(TextStyle.NARROW, currentLocale()),
+            style = RoomieType.rowMeta.copy(color = if (isToday) Surface else TextSecondary, lineHeight = 16.sp),
+        )
+        Text(
+            day.dayOfMonth.toString(),
+            style = RoomieType.input.copy(
+                fontWeight = FontWeight.Medium,
+                color = if (isToday) Surface else TextPrimary,
+                lineHeight = 20.sp,
+            ),
+        )
     }
 }
 
@@ -190,14 +188,28 @@ private fun WeekStep(text: String, icon: Int, iconFirst: Boolean, onClick: () ->
 @Composable
 private fun WeekPickerPreview() = RoomiePreview(padding = 16.dp) {
     val today = LocalDate.now()
-    WeekPicker(ChoreRules.weekStart(today), today, expanded = false, onToggleExpanded = {
-    }, onPickDate = {}, onPrevious = {}, onNext = {})
+    WeekPicker(
+        week = ChoreRules.weekStart(today),
+        today = today,
+        expanded = false,
+        onToggleExpanded = {},
+        onPickDate = {},
+        onPrevious = {},
+        onNext = {},
+    )
 }
 
 @Preview
 @Composable
 private fun WeekPickerExpandedPreview() = RoomiePreview(padding = 16.dp) {
     val today = LocalDate.now()
-    WeekPicker(ChoreRules.weekStart(today), today, expanded = true, onToggleExpanded = {
-    }, onPickDate = {}, onPrevious = {}, onNext = {})
+    WeekPicker(
+        week = ChoreRules.weekStart(today),
+        today = today,
+        expanded = true,
+        onToggleExpanded = {},
+        onPickDate = {},
+        onPrevious = {},
+        onNext = {},
+    )
 }
