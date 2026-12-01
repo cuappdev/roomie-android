@@ -88,7 +88,12 @@ fun DropdownField(
 private fun DropdownFieldPreview() = RoomiePreview(padding = 16.dp) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         DropdownField(null, "Select a due date", expanded = false, onClick = {}, contentDescription = "Due date")
-        DropdownField("Friday, Nov 20", "Select a due date", expanded = true, onClick = {
-        }, contentDescription = "Due date")
+        DropdownField(
+            "Friday, Nov 20",
+            "Select a due date",
+            expanded = true,
+            onClick = {},
+            contentDescription = "Due date",
+        )
     }
 }
