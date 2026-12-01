@@ -212,6 +212,10 @@ fun IconAction(
     }
 }
 
+/** Gear button for a tab header; opens settings. */
+@Composable
+fun SettingsAction(onClick: () -> Unit) = IconAction(R.drawable.ic_settings, stringResource(R.string.settings), onClick)
+
 /** Red outlined variant used for destructive actions. */
 @Composable
 fun DangerButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, @DrawableRes icon: Int? = null) =
