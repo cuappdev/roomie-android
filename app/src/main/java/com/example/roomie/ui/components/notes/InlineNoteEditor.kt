@@ -110,107 +110,140 @@ fun InlineNoteEditor(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 24.dp),
         ) {
-            Row(Modifier.fillMaxWidth()) {
-                SmallEditButton(
-                    stringResource(R.string.cancel),
-                    onCancel,
-                    fill = SolidColor(EditButtonFill),
-                    textColor = BrandBrown,
-                    border = Tan,
-                )
-                Spacer(Modifier.weight(1f))
-                SmallEditButton(
-                    stringResource(R.string.save),
-                    {
-                        onSave(text.text, due)
-                    },
-                    fill = BrandGradient,
-                    textColor = Surface,
-                    border = BrandBrown.copy(
-                        alpha = 0.85f,
-                    ),
-                    enabled = text.text.isNotBlank(),
-                )
-            }
+            EditorActions(canSave = text.text.isNotBlank(), onCancel = onCancel, onSave = { onSave(text.text, due) })
             Spacer(Modifier.height(20.dp))
-            Box(Modifier.fillMaxWidth().padding(horizontal = 21.dp)) {
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .height(210.dp)
-                        .shadow(
-                            10.dp,
-                            RectangleShape,
-                            clip = false,
-                            ambientColor = Color.Black.copy(alpha = 0.25f),
-                            spotColor = Color.Black.copy(alpha = 0.25f),
-                        )
-                        .background(note.color.color())
-                        .padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    BasicTextField(
-                        value = text,
-                        onValueChange = { if (it.text.length <= NoteRules.MAX_LENGTH) text = it },
-                        modifier = Modifier.fillMaxWidth().weight(1f).focusRequester(focus),
-                        textStyle = TextStyle(
-                            fontFamily = Poppins,
-                            fontSize = 20.sp,
-                            lineHeight = 28.sp,
-                            color = TextPrimary,
-                        ),
-                        cursorBrush = SolidColor(BrandBrown),
-                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                    )
-                    Text(
-                        stringResource(R.string.note_author, authorName),
-                        style = TextStyle(fontFamily = Poppins, fontSize = 14.sp, color = TextPrimary),
-                        modifier = Modifier.fillMaxWidth(),
-                        textAlign = TextAlign.End,
-                    )
-                }
-                TackView(note.tack, Modifier.align(Alignment.TopCenter).offset(y = (-8).dp))
-            }
+            EditableNote(
+                note = note,
+                authorName = authorName,
+                text = text,
+                onTextChange = { if (it.text.length <= NoteRules.MAX_LENGTH) text = it },
+                focus = focus,
+            )
             Spacer(Modifier.height(16.dp))
-            Column(Modifier.padding(horizontal = 21.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                val shape = RoundedCornerShape(10.dp)
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .height(44.dp)
-                        .clip(shape)
-                        .background(EditButtonFill)
-                        .border(1.dp, Tan, shape)
-                        .clickable(role = Role.Button) { calendarOpen = !calendarOpen },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        due?.let { stringResource(R.string.note_change_date, it.shortLabel()) }
-                            ?: stringResource(R.string.note_add_due_date),
-                        style = RoomieType.pillButton.copy(fontWeight = FontWeight.Medium),
-                    )
-                }
-                if (calendarOpen) {
-                    RoomieInlineCalendar(selected = due, today = today, onPick = {
-                        due = it
-                        calendarOpen = false
-                    })
-                }
-                if (due != null) {
-                    Text(
-                        stringResource(R.string.note_remove_date),
-                        style = RoomieType.pillButton.copy(color = Surface.copy(alpha = 0.85f)),
-                        modifier = Modifier
-                            .align(Alignment.CenterHorizontally)
-                            .clip(RoundedCornerShape(8.dp))
-                            .clickable(role = Role.Button) {
-                                due = null
-                                calendarOpen = false
-                            }
-                            .padding(horizontal = 8.dp, vertical = 10.dp),
-                    )
-                }
-            }
+            DueDateControls(
+                due = due,
+                today = today,
+                calendarOpen = calendarOpen,
+                onToggleCalendar = { calendarOpen = !calendarOpen },
+                onPick = {
+                    due = it
+                    calendarOpen = false
+                },
+                onRemove = {
+                    due = null
+                    calendarOpen = false
+                },
+            )
+        }
+    }
+}
+
+/** Cancel on the left, Save on the right (disabled while the note is empty). */
+@Composable
+private fun EditorActions(canSave: Boolean, onCancel: () -> Unit, onSave: () -> Unit) {
+    Row(Modifier.fillMaxWidth()) {
+        SmallEditButton(
+            stringResource(R.string.cancel),
+            onCancel,
+            fill = SolidColor(EditButtonFill),
+            textColor = BrandBrown,
+            border = Tan,
+        )
+        Spacer(Modifier.weight(1f))
+        SmallEditButton(
+            stringResource(R.string.save),
+            onSave,
+            fill = BrandGradient,
+            textColor = Surface,
+            border = BrandBrown.copy(alpha = 0.85f),
+            enabled = canSave,
+        )
+    }
+}
+
+/** The note drawn large in its own colour, with the text field, author line and tack. */
+@Composable
+private fun EditableNote(
+    note: Note,
+    authorName: String,
+    text: TextFieldValue,
+    onTextChange: (TextFieldValue) -> Unit,
+    focus: FocusRequester,
+) {
+    Box(Modifier.fillMaxWidth().padding(horizontal = 21.dp)) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .height(210.dp)
+                .shadow(
+                    10.dp,
+                    RectangleShape,
+                    clip = false,
+                    ambientColor = Color.Black.copy(alpha = 0.25f),
+                    spotColor = Color.Black.copy(alpha = 0.25f),
+                )
+                .background(note.color.color())
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            BasicTextField(
+                value = text,
+                onValueChange = onTextChange,
+                modifier = Modifier.fillMaxWidth().weight(1f).focusRequester(focus),
+                textStyle = TextStyle(fontFamily = Poppins, fontSize = 20.sp, lineHeight = 28.sp, color = TextPrimary),
+                cursorBrush = SolidColor(BrandBrown),
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+            )
+            Text(
+                stringResource(R.string.note_author, authorName),
+                style = TextStyle(fontFamily = Poppins, fontSize = 14.sp, color = TextPrimary),
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.End,
+            )
+        }
+        TackView(note.tack, Modifier.align(Alignment.TopCenter).offset(y = (-8).dp))
+    }
+}
+
+/** "Add due date" / "Change date (Nov 17)", the calendar when open, and "Remove date" once one is set. */
+@Composable
+private fun DueDateControls(
+    due: LocalDate?,
+    today: LocalDate,
+    calendarOpen: Boolean,
+    onToggleCalendar: () -> Unit,
+    onPick: (LocalDate) -> Unit,
+    onRemove: () -> Unit,
+) {
+    Column(Modifier.padding(horizontal = 21.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        val shape = RoundedCornerShape(10.dp)
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(44.dp)
+                .clip(shape)
+                .background(EditButtonFill)
+                .border(1.dp, Tan, shape)
+                .clickable(role = Role.Button, onClick = onToggleCalendar),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                due?.let { stringResource(R.string.note_change_date, it.shortLabel()) }
+                    ?: stringResource(R.string.note_add_due_date),
+                style = RoomieType.pillButton.copy(fontWeight = FontWeight.Medium),
+            )
+        }
+        if (calendarOpen) RoomieInlineCalendar(selected = due, today = today, onPick = onPick)
+        if (due != null) {
+            Text(
+                stringResource(R.string.note_remove_date),
+                style = RoomieType.pillButton.copy(color = Surface.copy(alpha = 0.85f)),
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable(role = Role.Button, onClick = onRemove)
+                    .padding(horizontal = 8.dp, vertical = 10.dp),
+            )
         }
     }
 }
