@@ -7,6 +7,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -65,10 +66,7 @@ import java.time.LocalDate
  */
 @Composable
 internal fun AddChoreSheet(ui: AddChoreUiState, onEvent: (AddChoreEvent) -> Unit) {
-    val form = ui.form
     val dismiss = { onEvent(AddChoreEvent.Dismiss) }
-    var calendarOpen by rememberSaveable { mutableStateOf(false) }
-
     BackHandler(onBack = dismiss)
 
     Box(Modifier.fillMaxSize()) {
@@ -77,9 +75,7 @@ internal fun AddChoreSheet(ui: AddChoreUiState, onEvent: (AddChoreEvent) -> Unit
                 .fillMaxSize()
                 .background(TextPrimary.copy(alpha = 0.14f))
                 .clickable(
-                    interactionSource = remember {
-                        MutableInteractionSource()
-                    },
+                    interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                     onClickLabel = stringResource(R.string.close),
                     onClick = dismiss,
@@ -95,29 +91,7 @@ internal fun AddChoreSheet(ui: AddChoreUiState, onEvent: (AddChoreEvent) -> Unit
                 // Swallow taps so they don't reach the scrim behind the sheet.
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {},
         ) {
-            Box(
-                Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(top = 10.dp)
-                    .size(width = 36.dp, height = 4.dp)
-                    .clip(RoundedCornerShape(2.dp))
-                    .background(Divider),
-            )
-            Row(
-                Modifier.fillMaxWidth().padding(start = 20.dp, end = 6.dp, top = 3.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    stringResource(R.string.chores_add),
-                    style = RoomieType.sheetTitle.copy(
-                        fontSize = 24.sp,
-                        lineHeight = 30.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    ),
-                    modifier = Modifier.weight(1f).semantics { heading() },
-                )
-                IconAction(R.drawable.ic_close_small, stringResource(R.string.close), dismiss, iconSize = 16.dp)
-            }
+            AddChoreHeader(onClose = dismiss)
             Column(
                 Modifier
                     .weight(1f)
@@ -126,120 +100,8 @@ internal fun AddChoreSheet(ui: AddChoreUiState, onEvent: (AddChoreEvent) -> Unit
                     .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                GlassSection(stringResource(R.string.add_chore_details)) {
-                    ChoreField(stringResource(R.string.add_chore_name)) {
-                        RoomieTextField(
-                            value = form.title,
-                            onValueChange = { onEvent(AddChoreEvent.TitleChanged(it)) },
-                            placeholder = stringResource(R.string.add_chore_name_placeholder),
-                            height = 38.dp,
-                            textStyle = RoomieType.choreMeta.copy(color = TextPrimary),
-                            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                            contentDescription = stringResource(R.string.cd_add_chore_name),
-                        )
-                    }
-                    ChoreField(stringResource(R.string.add_chore_due_date)) {
-                        GlassDropdownTrigger(calendarOpen, {
-                            calendarOpen = !calendarOpen
-                        }, stringResource(R.string.cd_add_chore_pick_due_date)) {
-                            Text(
-                                form.due?.fullLabel() ?: stringResource(R.string.add_chore_pick_date),
-                                style = RoomieType.choreMeta.copy(
-                                    color = if (form.due ==
-                                        null
-                                    ) {
-                                        TextSecondary
-                                    } else {
-                                        TextPrimary
-                                    },
-                                ),
-                            )
-                        }
-                        if (calendarOpen) {
-                            RoomieInlineCalendar(
-                                selected = form.due,
-                                today = ui.today,
-                                onPick = {
-                                    onEvent(AddChoreEvent.DuePicked(it))
-                                    calendarOpen = false
-                                },
-                                modifier = Modifier.padding(top = 6.dp),
-                            )
-                        }
-                    }
-                }
-                GlassSection(stringResource(R.string.add_chore_assignment)) {
-                    if (ui.showModeSwitch) {
-                        SegmentedControl(
-                            listOf(
-                                stringResource(R.string.add_chore_assign_once),
-                                stringResource(R.string.add_chore_rotate_weekly),
-                            ),
-                            if (form.rotate) 1 else 0,
-                            { onEvent(AddChoreEvent.RotateChanged(it == 1)) },
-                            height = 44.dp,
-                            corner = 10.dp,
-                            innerCorner = 7.dp,
-                        )
-                    }
-                    Text(
-                        if (form.rotate) {
-                            stringResource(
-                                R.string.add_chore_rotate_hint,
-                            )
-                        } else {
-                            stringResource(R.string.add_chore_once_hint)
-                        },
-                        style = RoomieType.choreMeta,
-                    )
-                    if (ui.showPerWeek) {
-                        ChoreField(stringResource(R.string.rotation_people_per_week)) {
-                            ChoiceDropdown(
-                                value = form.perWeek,
-                                options = ui.perWeekOptions,
-                                label = { peopleLabel(it) },
-                                onSelect = { onEvent(AddChoreEvent.PerWeekPicked(it)) },
-                                placeholder = stringResource(R.string.choose),
-                                contentDescription = stringResource(R.string.cd_rotation_people_per_week),
-                            )
-                        }
-                    }
-                    ChoreField(
-                        if (form.rotate) {
-                            stringResource(
-                                R.string.rotation_people_to_rotate,
-                            )
-                        } else {
-                            stringResource(R.string.add_chore_people_assigned)
-                        },
-                    ) {
-                        PeoplePicker(
-                            members = ui.members,
-                            selectedIds = form.people,
-                            onToggle = { id, selected -> onEvent(AddChoreEvent.PersonToggled(id, selected)) },
-                            onToggleEveryone = { onEvent(AddChoreEvent.EveryoneToggled(it)) },
-                            contentDescription = if (form.rotate) {
-                                stringResource(
-                                    R.string.cd_rotation_people_to_rotate,
-                                )
-                            } else {
-                                stringResource(R.string.cd_add_chore_people_assigned)
-                            },
-                        )
-                    }
-                    if (form.rotate) {
-                        ChoreField(stringResource(R.string.rotation_starting_week)) {
-                            ChoiceDropdown(
-                                value = form.startWeek,
-                                options = ui.weekOptions,
-                                label = { it.weekOfLabel() },
-                                onSelect = { onEvent(AddChoreEvent.StartWeekPicked(it)) },
-                                placeholder = stringResource(R.string.choose_a_week),
-                                contentDescription = stringResource(R.string.cd_rotation_starting_week),
-                            )
-                        }
-                    }
-                }
+                ChoreDetailsSection(ui.form, ui.today, onEvent)
+                AssignmentSection(ui, onEvent)
                 if (ui.preview.isNotEmpty()) RotationPreview(ui.preview)
                 PrimaryButton(
                     stringResource(R.string.add_chore_create),
@@ -249,6 +111,134 @@ internal fun AddChoreSheet(ui: AddChoreUiState, onEvent: (AddChoreEvent) -> Unit
                     height = 44.dp,
                     gradient = true,
                     corner = 10.dp,
+                )
+            }
+        }
+    }
+}
+
+/** Drag handle, "Add Chore" title and the close button. */
+@Composable
+private fun ColumnScope.AddChoreHeader(onClose: () -> Unit) {
+    Box(
+        Modifier
+            .align(Alignment.CenterHorizontally)
+            .padding(top = 10.dp)
+            .size(width = 36.dp, height = 4.dp)
+            .clip(RoundedCornerShape(2.dp))
+            .background(Divider),
+    )
+    Row(
+        Modifier.fillMaxWidth().padding(start = 20.dp, end = 6.dp, top = 3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(R.string.chores_add),
+            style = RoomieType.sheetTitle.copy(fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.SemiBold),
+            modifier = Modifier.weight(1f).semantics { heading() },
+        )
+        IconAction(R.drawable.ic_close_small, stringResource(R.string.close), onClose, iconSize = 16.dp)
+    }
+}
+
+/** "Chore Details": the name and the due date, with an inline calendar under the date. */
+@Composable
+private fun ChoreDetailsSection(form: AddChoreForm, today: LocalDate, onEvent: (AddChoreEvent) -> Unit) {
+    var calendarOpen by rememberSaveable { mutableStateOf(false) }
+    GlassSection(stringResource(R.string.add_chore_details)) {
+        ChoreField(stringResource(R.string.add_chore_name)) {
+            RoomieTextField(
+                value = form.title,
+                onValueChange = { onEvent(AddChoreEvent.TitleChanged(it)) },
+                placeholder = stringResource(R.string.add_chore_name_placeholder),
+                height = 38.dp,
+                textStyle = RoomieType.choreMeta.copy(color = TextPrimary),
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                contentDescription = stringResource(R.string.cd_add_chore_name),
+            )
+        }
+        ChoreField(stringResource(R.string.add_chore_due_date)) {
+            GlassDropdownTrigger(
+                expanded = calendarOpen,
+                onClick = { calendarOpen = !calendarOpen },
+                contentDescription = stringResource(R.string.cd_add_chore_pick_due_date),
+            ) {
+                Text(
+                    form.due?.fullLabel() ?: stringResource(R.string.add_chore_pick_date),
+                    style = RoomieType.choreMeta.copy(color = if (form.due == null) TextSecondary else TextPrimary),
+                )
+            }
+            if (calendarOpen) {
+                RoomieInlineCalendar(
+                    selected = form.due,
+                    today = today,
+                    onPick = {
+                        onEvent(AddChoreEvent.DuePicked(it))
+                        calendarOpen = false
+                    },
+                    modifier = Modifier.padding(top = 6.dp),
+                )
+            }
+        }
+    }
+}
+
+/** "Assignment": once vs. weekly rotation, who's on it, and for rotations how many per week and from when. */
+@Composable
+private fun AssignmentSection(ui: AddChoreUiState, onEvent: (AddChoreEvent) -> Unit) {
+    val form = ui.form
+    GlassSection(stringResource(R.string.add_chore_assignment)) {
+        if (ui.showModeSwitch) {
+            SegmentedControl(
+                listOf(
+                    stringResource(R.string.add_chore_assign_once),
+                    stringResource(R.string.add_chore_rotate_weekly),
+                ),
+                if (form.rotate) 1 else 0,
+                { onEvent(AddChoreEvent.RotateChanged(it == 1)) },
+                height = 44.dp,
+                corner = 10.dp,
+                innerCorner = 7.dp,
+            )
+        }
+        Text(
+            stringResource(if (form.rotate) R.string.add_chore_rotate_hint else R.string.add_chore_once_hint),
+            style = RoomieType.choreMeta,
+        )
+        if (ui.showPerWeek) {
+            ChoreField(stringResource(R.string.rotation_people_per_week)) {
+                ChoiceDropdown(
+                    value = form.perWeek,
+                    options = ui.perWeekOptions,
+                    label = { peopleLabel(it) },
+                    onSelect = { onEvent(AddChoreEvent.PerWeekPicked(it)) },
+                    placeholder = stringResource(R.string.choose),
+                    contentDescription = stringResource(R.string.cd_rotation_people_per_week),
+                )
+            }
+        }
+        ChoreField(
+            stringResource(if (form.rotate) R.string.rotation_people_to_rotate else R.string.add_chore_people_assigned),
+        ) {
+            PeoplePicker(
+                members = ui.members,
+                selectedIds = form.people,
+                onToggle = { id, selected -> onEvent(AddChoreEvent.PersonToggled(id, selected)) },
+                onToggleEveryone = { onEvent(AddChoreEvent.EveryoneToggled(it)) },
+                contentDescription = stringResource(
+                    if (form.rotate) R.string.cd_rotation_people_to_rotate else R.string.cd_add_chore_people_assigned,
+                ),
+            )
+        }
+        if (form.rotate) {
+            ChoreField(stringResource(R.string.rotation_starting_week)) {
+                ChoiceDropdown(
+                    value = form.startWeek,
+                    options = ui.weekOptions,
+                    label = { it.weekOfLabel() },
+                    onSelect = { onEvent(AddChoreEvent.StartWeekPicked(it)) },
+                    placeholder = stringResource(R.string.choose_a_week),
+                    contentDescription = stringResource(R.string.cd_rotation_starting_week),
                 )
             }
         }
