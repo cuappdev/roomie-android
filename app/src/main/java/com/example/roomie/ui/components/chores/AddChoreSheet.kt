@@ -1,16 +1,11 @@
 package com.example.roomie.ui.components.chores
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -19,11 +14,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -57,41 +56,38 @@ import com.example.roomie.viewmodel.chores.AddChoreUiState
 import com.example.roomie.viewmodel.chores.addChoreUiState
 import com.example.roomie.viewmodel.chores.newAddChoreForm
 import java.time.LocalDate
+import kotlinx.coroutines.launch
 
 /**
- * "Add chore sheet": slides over the Chores page (the nav bar stays visible below it). Assign Once
- * makes a single chore for the chosen people; Rotate Weekly makes a rotation due on the chosen
- * date's weekday, starting from the chosen week. The form lives in [com.example.roomie.viewmodel.chores.ChoresViewModel];
- * this only draws it and reports what the user does.
+ * "Add chore sheet": a modal bottom sheet over the Chores page. Assign Once makes a single chore for
+ * the chosen people; Rotate Weekly makes a rotation due on the chosen date's weekday, starting from
+ * the chosen week. The form lives in [com.example.roomie.viewmodel.chores.ChoresViewModel]; this only
+ * draws it and reports what the user does.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AddChoreSheet(ui: AddChoreUiState, onEvent: (AddChoreEvent) -> Unit) {
-    val dismiss = { onEvent(AddChoreEvent.Dismiss) }
-    BackHandler(onBack = dismiss)
+    // Only fully open or hidden: no half-height stop.
+    val state = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    )
+    val scope = rememberCoroutineScope()
+    // Slide the sheet down first, then tell the ViewModel, so it doesn't just vanish.
+    val closeThen: (AddChoreEvent) -> Unit = { event ->
+        scope.launch { state.hide() }.invokeOnCompletion { onEvent(event) }
+    }
 
-    Box(Modifier.fillMaxSize()) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(TextPrimary.copy(alpha = 0.14f))
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                    onClickLabel = stringResource(R.string.close),
-                    onClick = dismiss,
-                ),
-        )
-        Column(
-            Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .fillMaxHeight(0.88f)
-                .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
-                .background(Background)
-                // Swallow taps so they don't reach the scrim behind the sheet.
-                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {},
-        ) {
-            AddChoreHeader(onClose = dismiss)
+    ModalBottomSheet(
+        onDismissRequest = { onEvent(AddChoreEvent.Dismiss) },
+        sheetState = state,
+        shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp),
+        containerColor = Background,
+        scrimColor = TextPrimary.copy(alpha = 0.14f),
+        dragHandle = { DragHandle() },
+    ) {
+        Column(Modifier.fillMaxHeight(0.88f)) {
+            AddChoreHeader(onClose = { closeThen(AddChoreEvent.Dismiss) })
             Column(
                 Modifier
                     .weight(1f)
@@ -105,7 +101,7 @@ internal fun AddChoreSheet(ui: AddChoreUiState, onEvent: (AddChoreEvent) -> Unit
                 if (ui.preview.isNotEmpty()) RotationPreview(ui.preview)
                 PrimaryButton(
                     stringResource(R.string.add_chore_create),
-                    { onEvent(AddChoreEvent.Create) },
+                    { closeThen(AddChoreEvent.Create) },
                     modifier = Modifier.padding(vertical = 8.dp),
                     enabled = ui.canCreate,
                     height = 44.dp,
@@ -117,17 +113,20 @@ internal fun AddChoreSheet(ui: AddChoreUiState, onEvent: (AddChoreEvent) -> Unit
     }
 }
 
-/** Drag handle, "Add Chore" title and the close button. */
 @Composable
-private fun ColumnScope.AddChoreHeader(onClose: () -> Unit) {
+private fun DragHandle() {
     Box(
         Modifier
-            .align(Alignment.CenterHorizontally)
             .padding(top = 10.dp)
             .size(width = 36.dp, height = 4.dp)
             .clip(RoundedCornerShape(2.dp))
             .background(Divider),
     )
+}
+
+/** "Add Chore" title and the close button. */
+@Composable
+private fun AddChoreHeader(onClose: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().padding(start = 20.dp, end = 6.dp, top = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
