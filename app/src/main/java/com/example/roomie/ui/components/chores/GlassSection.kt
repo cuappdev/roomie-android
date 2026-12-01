@@ -13,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -22,8 +21,6 @@ import com.example.roomie.ui.theme.BrandBrown
 import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.SectionBorder
-import com.example.roomie.ui.theme.SectionEnd
-import com.example.roomie.ui.theme.SectionStart
 import com.example.roomie.ui.theme.ShadowWarm
 
 /** Translucent form section with a brown title ("Chore Details", "Assignment", "People & Schedule"). */
@@ -41,7 +38,6 @@ fun GlassSection(title: String, modifier: Modifier = Modifier, content: @Composa
             )
             .clip(shape)
             .background(Background)
-            .background(Brush.horizontalGradient(listOf(SectionStart, SectionEnd)))
             .border(1.dp, SectionBorder, shape)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
