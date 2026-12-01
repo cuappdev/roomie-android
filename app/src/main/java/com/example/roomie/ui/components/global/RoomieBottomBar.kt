@@ -27,10 +27,12 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.roomie.R
 import com.example.roomie.ui.theme.Background
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Tan
 
@@ -97,4 +99,10 @@ fun RoomieBottomBar(selected: RoomieTab?, onSelect: (RoomieTab) -> Unit, modifie
             }
         }
     }
+}
+
+@Preview
+@Composable
+private fun RoomieBottomBarPreview() = RoomiePreview {
+    RoomieBottomBar(selected = RoomieTab.Chores, onSelect = {})
 }
