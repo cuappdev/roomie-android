@@ -165,7 +165,12 @@ fun <T> ChoiceDropdown(
 @Preview
 @Composable
 private fun ChoiceDropdownPreview() = RoomiePreview(padding = 16.dp) {
-    ChoiceDropdown(value = 2, options = listOf(1, 2, 3), label = {
-        "$it people"
-    }, onSelect = {}, placeholder = "Choose", contentDescription = "People per week")
+    ChoiceDropdown(
+        value = 2,
+        options = listOf(1, 2, 3),
+        label = { "$it people" },
+        onSelect = {},
+        placeholder = "Choose",
+        contentDescription = "People per week",
+    )
 }

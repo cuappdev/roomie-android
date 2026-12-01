@@ -48,6 +48,7 @@ fun CorkBoard(
     ) {
         content()
         if (onEdit != null) {
+            val editLabel = stringResource(if (editing) R.string.cd_board_done_editing else R.string.cd_board_edit)
             Box(
                 Modifier
                     .align(Alignment.TopEnd)
@@ -58,26 +59,14 @@ fun CorkBoard(
                     .border(1.dp, BrandBrown, CircleShape)
                     .clickable(
                         role = Role.Button,
-                        onClickLabel = if (editing) {
-                            stringResource(
-                                R.string.cd_board_done_editing,
-                            )
-                        } else {
-                            stringResource(R.string.cd_board_edit)
-                        },
+                        onClickLabel = editLabel,
                         onClick = onEdit,
                     ),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     painterResource(R.drawable.ic_edit),
-                    if (editing) {
-                        stringResource(
-                            R.string.cd_board_done_editing,
-                        )
-                    } else {
-                        stringResource(R.string.cd_board_edit)
-                    },
+                    editLabel,
                     Modifier.size(16.dp),
                     tint = if (editing) Color.White else Color.Unspecified,
                 )

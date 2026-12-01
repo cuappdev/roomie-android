@@ -84,9 +84,7 @@ fun RoomieTextField(
             .fillMaxWidth()
             .then(if (height != null) Modifier.height(height) else Modifier.height(minHeight))
             .then(
-                if (contentDescription !=
-                    null
-                ) {
+                if (contentDescription != null) {
                     Modifier.semantics { this.contentDescription = contentDescription }
                 } else {
                     Modifier

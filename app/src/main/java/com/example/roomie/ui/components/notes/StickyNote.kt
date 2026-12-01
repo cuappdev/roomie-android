@@ -110,9 +110,7 @@ fun StickyNote(
             .shadow(3.dp, RectangleShape, clip = false, ambientColor = ShadowBrown, spotColor = ShadowBrown)
             .background(note.color.color())
             .then(
-                if (onClick !=
-                    null
-                ) {
+                if (onClick != null) {
                     Modifier.clickable(
                         role = Role.Button,
                         onClickLabel = stringResource(R.string.cd_note_read),
@@ -203,9 +201,7 @@ fun TackView(tack: Tack, modifier: Modifier = Modifier) {
     when (tack) {
         Tack.StarOrange, Tack.StarPink -> Icon(
             painterResource(
-                if (tack ==
-                    Tack.StarOrange
-                ) {
+                if (tack == Tack.StarOrange) {
                     R.drawable.ic_tack_star_orange
                 } else {
                     R.drawable.ic_tack_star_pink

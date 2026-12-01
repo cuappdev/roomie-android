@@ -20,7 +20,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.roomie.R
@@ -63,9 +62,7 @@ fun DropdownField(
             text ?: placeholder,
             style = RoomieType.input.copy(
                 lineHeight = 20.sp,
-                color = if (text ==
-                    null
-                ) {
+                color = if (text == null) {
                     Placeholder
                 } else {
                     TextPrimary
