@@ -90,6 +90,7 @@ import com.example.roomie.ui.theme.TextPrimary
 import com.example.roomie.ui.theme.TextSecondary
 import com.example.roomie.util.agoLabel
 import com.example.roomie.viewmodel.shopping.BoughtItem
+import com.example.roomie.viewmodel.shopping.NeededItem
 import com.example.roomie.viewmodel.shopping.ShoppingUiState
 import com.example.roomie.viewmodel.shopping.ShoppingViewModel
 import com.example.roomie.viewmodel.shopping.shoppingUiState
@@ -157,23 +158,7 @@ private fun ShoppingContent(
             ) {
                 ui.atStoreName?.let { AtStoreBanner(it) }
 
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    RoomieTextField(
-                        value = ui.query,
-                        onValueChange = onQueryChange,
-                        placeholder = stringResource(R.string.shopping_add_placeholder),
-                        height = 46.dp,
-                        corner = 8.dp,
-                        modifier = Modifier.weight(1f).focusRequester(inputFocus),
-                        keyboardOptions = KeyboardOptions(
-                            capitalization = KeyboardCapitalization.Sentences,
-                            imeAction = ImeAction.Done,
-                        ),
-                        keyboardActions = KeyboardActions(onDone = { thenHideKeyboard(onAddQuery) }),
-                        contentDescription = stringResource(R.string.shopping_add_placeholder),
-                    )
-                    InlineAddButton({ thenHideKeyboard(onAddQuery) }, enabled = ui.query.isNotBlank())
-                }
+                AddItemBar(ui.query, onQueryChange, onAdd = { thenHideKeyboard(onAddQuery) }, inputFocus)
 
                 if (ui.query.isNotBlank()) {
                     MatchPanel(
@@ -191,42 +176,12 @@ private fun ShoppingContent(
                     return@Column
                 }
 
-                if (ui.addAgain.isNotEmpty()) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(
-                            stringResource(R.string.shopping_add_again),
-                            style = RoomieType.caption.copy(fontWeight = FontWeight.SemiBold),
-                        )
-                        Row(
-                            Modifier.horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            ui.addAgain.forEach { name -> AddAgainChip(name) { onAddAgain(name) } }
-                        }
-                    }
-                }
+                if (ui.addAgain.isNotEmpty()) AddAgainRow(ui.addAgain, onAddAgain)
 
                 if (ui.needed.isEmpty()) {
                     EmptyList(onAddFirst = { inputFocus.requestFocus() })
                 } else {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(
-                            stringResource(R.string.shopping_needed, ui.needed.size),
-                            style = RoomieType.sectionTitle,
-                            modifier = Modifier.semantics { heading() },
-                        )
-                        RoomieCard {
-                            ui.needed.forEachIndexed { i, needed ->
-                                if (i > 0) HorizontalDivider(color = Divider, thickness = 1.dp)
-                                NeededRow(
-                                    item = needed.item,
-                                    subtitle = needed.subtitle.text(ui.now),
-                                    onBought = { onBought(needed.item) },
-                                    onEdit = { onEdit(needed.item) },
-                                )
-                            }
-                        }
-                    }
+                    NeededSection(ui.needed, ui.now, onBought, onEdit)
                 }
 
                 if (ui.bought.isNotEmpty()) {
@@ -242,10 +197,72 @@ private fun ShoppingContent(
             modifier = Modifier.align(Alignment.BottomCenter).padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
         ) {
             val item = ui.lastBought
-            if (item !=
-                null
-            ) {
+            if (item != null) {
                 UndoSnackbar(stringResource(R.string.shopping_bought_item, item.name)) { onUndoBought(item.id) }
+            }
+        }
+    }
+}
+
+/** The "Add an item…" box and its + button; Done on the keyboard adds too. */
+@Composable
+private fun AddItemBar(query: String, onQueryChange: (String) -> Unit, onAdd: () -> Unit, focus: FocusRequester) {
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        RoomieTextField(
+            value = query,
+            onValueChange = onQueryChange,
+            placeholder = stringResource(R.string.shopping_add_placeholder),
+            height = 46.dp,
+            corner = 8.dp,
+            modifier = Modifier.weight(1f).focusRequester(focus),
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.Sentences,
+                imeAction = ImeAction.Done,
+            ),
+            keyboardActions = KeyboardActions(onDone = { onAdd() }),
+            contentDescription = stringResource(R.string.shopping_add_placeholder),
+        )
+        InlineAddButton(onAdd, enabled = query.isNotBlank())
+    }
+}
+
+/** "Add again": a scrolling row of chips for things bought recently. */
+@Composable
+private fun AddAgainRow(names: List<String>, onAddAgain: (String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            stringResource(R.string.shopping_add_again),
+            style = RoomieType.caption.copy(fontWeight = FontWeight.SemiBold),
+        )
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            names.forEach { name -> AddAgainChip(name) { onAddAgain(name) } }
+        }
+    }
+}
+
+/** "Needed (N)" and the card of items still to buy. */
+@Composable
+private fun NeededSection(
+    needed: List<NeededItem>,
+    now: LocalDateTime,
+    onBought: (ShoppingItem) -> Unit,
+    onEdit: (ShoppingItem) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            stringResource(R.string.shopping_needed, needed.size),
+            style = RoomieType.sectionTitle,
+            modifier = Modifier.semantics { heading() },
+        )
+        RoomieCard {
+            needed.forEachIndexed { i, entry ->
+                if (i > 0) HorizontalDivider(color = Divider, thickness = 1.dp)
+                NeededRow(
+                    item = entry.item,
+                    subtitle = entry.subtitle.text(now),
+                    onBought = { onBought(entry.item) },
+                    onEdit = { onEdit(entry.item) },
+                )
             }
         }
     }
