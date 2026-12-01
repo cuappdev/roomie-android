@@ -1,0 +1,50 @@
+package com.example.roomie.ui.components.chores
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.roomie.ui.components.global.designShadow
+import com.example.roomie.ui.theme.BrandBrown
+import com.example.roomie.ui.theme.RoomiePreview
+import com.example.roomie.ui.theme.RoomieType
+import com.example.roomie.ui.theme.SectionBorder
+import com.example.roomie.ui.theme.SectionGlass
+
+/** Translucent form section with a brown title ("Chore Details", "Assignment", "People & Schedule"). */
+@Composable
+fun GlassSection(title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    val shape = RoundedCornerShape(12.dp)
+    Column(
+        modifier
+            .fillMaxWidth()
+            .designShadow(shape, alpha = 0.08f, y = 4.dp, blur = 6.dp)
+            .clip(shape)
+            .background(SectionGlass)
+            .border(1.dp, SectionBorder, shape)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Text(title, style = RoomieType.sectionTitle.copy(color = BrandBrown, lineHeight = 20.sp))
+        content()
+    }
+}
+
+@Preview
+@Composable
+private fun GlassSectionPreview() = RoomiePreview(padding = 16.dp) {
+    GlassSection("Chore Details") {
+        ChoreField("Chore Name") { Text("Take out recycling", style = RoomieType.choreMeta) }
+    }
+}
