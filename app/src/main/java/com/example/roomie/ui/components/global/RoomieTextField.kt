@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -35,6 +36,7 @@ import com.example.roomie.ui.theme.Border
 import com.example.roomie.ui.theme.BrandBrown
 import com.example.roomie.ui.theme.Danger
 import com.example.roomie.ui.theme.Placeholder
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.Surface
 import com.example.roomie.ui.theme.TextPrimary
@@ -133,4 +135,22 @@ fun LabeledField(
 @Composable
 fun ErrorText(text: String?, modifier: Modifier = Modifier) {
     if (text != null) Text(text, modifier = modifier, style = RoomieType.caption.copy(color = Danger, fontSize = 13.sp))
+}
+
+@Preview(widthDp = 390)
+@Composable
+private fun RoomieTextFieldPreview() = RoomiePreview(padding = 16.dp) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LabeledField("House name") {
+            RoomieTextField(value = "", onValueChange = {}, placeholder = "e.g. Maple House")
+        }
+        LabeledField("NetID") {
+            RoomieTextField(value = "abc123", onValueChange = {}, placeholder = "NetID", suffix = "@cornell.edu")
+        }
+        Column {
+            FieldLabel("Invite code")
+            RoomieTextField(value = "K7Q2", onValueChange = {}, placeholder = "Code", isError = true)
+            ErrorText("That code doesn't match a house.")
+        }
+    }
 }

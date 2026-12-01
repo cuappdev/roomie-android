@@ -12,13 +12,16 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.roomie.R
+import com.example.roomie.data.FakeRoomieRepository
 import com.example.roomie.data.Note
 import com.example.roomie.data.NoteRules
 import com.example.roomie.ui.components.global.TextAction
 import com.example.roomie.ui.theme.Poppins
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.StickyText
 import com.example.roomie.ui.theme.color
@@ -81,5 +84,20 @@ fun NoteDetailDialog(
                 }
             }
         },
+    )
+}
+
+@Preview(widthDp = 390, heightDp = 700)
+@Composable
+private fun NoteDetailDialogPreview() = RoomiePreview {
+    NoteDetailDialog(
+        note = FakeRoomieRepository.demoState().notes.first(),
+        authorName = "Leah",
+        pinned = true,
+        canPin = true,
+        isMine = true,
+        onTogglePin = {},
+        onDelete = {},
+        onDismiss = {},
     )
 }

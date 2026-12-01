@@ -22,9 +22,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.roomie.ui.theme.Background
 import com.example.roomie.ui.theme.Border
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.Scrim
 import kotlinx.coroutines.launch
@@ -65,5 +67,14 @@ fun RoomieBottomSheet(
             }
             content()
         }
+    }
+}
+
+/** The sheet opens in its own window: use interactive mode (or run the app) to see it. */
+@Preview(widthDp = 390, heightDp = 600)
+@Composable
+private fun RoomieBottomSheetPreview() = RoomiePreview {
+    RoomieBottomSheet(title = "Edit item", actionLabel = "Done", onDismiss = {}) {
+        Text("Sheet content goes here.", style = RoomieType.body)
     }
 }

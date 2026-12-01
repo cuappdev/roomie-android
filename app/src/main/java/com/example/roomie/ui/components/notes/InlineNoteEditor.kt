@@ -51,9 +51,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.roomie.R
+import com.example.roomie.data.FakeRoomieRepository
 import com.example.roomie.data.Note
 import com.example.roomie.data.NoteRules
 import com.example.roomie.ui.components.global.RoomieInlineCalendar
@@ -62,6 +64,7 @@ import com.example.roomie.ui.theme.BrandGradient
 import com.example.roomie.ui.theme.EditButtonFill
 import com.example.roomie.ui.theme.HoldScrim
 import com.example.roomie.ui.theme.Poppins
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.Surface
 import com.example.roomie.ui.theme.Tan
@@ -271,4 +274,11 @@ private fun SmallEditButton(
     ) {
         Text(text, style = RoomieType.pillButton.copy(color = textColor, fontWeight = FontWeight.Medium))
     }
+}
+
+@Preview(widthDp = 390, heightDp = 844)
+@Composable
+private fun InlineNoteEditorPreview() = RoomiePreview {
+    val note = FakeRoomieRepository.demoState().notes.first()
+    InlineNoteEditor(note = note, authorName = "Leah", today = LocalDate.now(), onCancel = {}, onSave = { _, _ -> })
 }

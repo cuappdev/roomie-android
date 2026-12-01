@@ -3,6 +3,8 @@ package com.example.roomie.ui.components.global
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,11 +22,13 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.roomie.R
 import com.example.roomie.ui.theme.Border
 import com.example.roomie.ui.theme.Placeholder
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Surface
@@ -76,5 +80,15 @@ fun DropdownField(
             Modifier.size(width = 12.dp, height = 6.dp).rotate(if (expanded) 0f else 180f),
             tint = Color.Unspecified,
         )
+    }
+}
+
+@Preview(widthDp = 390)
+@Composable
+private fun DropdownFieldPreview() = RoomiePreview(padding = 16.dp) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        DropdownField(null, "Select a due date", expanded = false, onClick = {}, contentDescription = "Due date")
+        DropdownField("Friday, Nov 20", "Select a due date", expanded = true, onClick = {
+        }, contentDescription = "Due date")
     }
 }

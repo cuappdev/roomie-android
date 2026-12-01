@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.roomie.R
@@ -40,6 +41,7 @@ import com.example.roomie.ui.theme.CalendarDayEnd
 import com.example.roomie.ui.theme.CalendarDayStart
 import com.example.roomie.ui.theme.CalendarSelectedEnd
 import com.example.roomie.ui.theme.CalendarSelectedStart
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Surface
@@ -170,4 +172,11 @@ private fun MonthArrow(glyph: String, label: String, enabled: Boolean, onClick: 
             ),
         )
     }
+}
+
+@Preview(widthDp = 390)
+@Composable
+private fun RoomieInlineCalendarPreview() = RoomiePreview(padding = 16.dp) {
+    val today = LocalDate.now()
+    RoomieInlineCalendar(selected = today.plusDays(3), today = today, onPick = {})
 }

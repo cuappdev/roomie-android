@@ -174,3 +174,17 @@ private fun ChoiceDropdownPreview() = RoomiePreview(padding = 16.dp) {
         contentDescription = "People per week",
     )
 }
+
+@Preview(widthDp = 390)
+@Composable
+private fun GlassDropdownTriggerPreview() = RoomiePreview(padding = 16.dp) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        GlassDropdownTrigger(expanded = true, onClick = {}, contentDescription = "Starting week") {
+            Text("Week of Nov 16", style = RoomieType.choreMeta)
+        }
+        DropdownOptions {
+            Text("Week of Nov 23", style = RoomieType.choreMeta)
+            Text("Week of Nov 30", style = RoomieType.choreMeta)
+        }
+    }
+}

@@ -22,16 +22,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.roomie.R
+import com.example.roomie.data.FakeRoomieRepository
 import com.example.roomie.data.Note
 import com.example.roomie.ui.theme.CorkInner
 import com.example.roomie.ui.theme.Danger
 import com.example.roomie.ui.theme.GlassFaintEnd
 import com.example.roomie.ui.theme.GlassFaintStart
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Surface
@@ -107,4 +110,10 @@ fun DeleteNoteDialog(note: Note, onCancel: () -> Unit, onDelete: () -> Unit) {
             }
         }
     }
+}
+
+@Preview(widthDp = 390, heightDp = 500)
+@Composable
+private fun DeleteNoteDialogPreview() = RoomiePreview {
+    DeleteNoteDialog(FakeRoomieRepository.demoState().notes.first(), onCancel = {}, onDelete = {})
 }

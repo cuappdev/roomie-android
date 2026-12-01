@@ -37,12 +37,15 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.example.roomie.R
+import com.example.roomie.data.FakeRoomieRepository
 import com.example.roomie.data.Note
 import com.example.roomie.ui.theme.BrandBrown
 import com.example.roomie.ui.theme.HoldScrim
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.Surface
 import com.example.roomie.ui.theme.WhiteBorderWidth
@@ -230,3 +233,22 @@ fun HoldOverlay(
 @Composable
 private fun HoldAction.label(pinned: Boolean) =
     stringResource(if (this == HoldAction.Pin && pinned) R.string.hold_unpin else title)
+
+@Preview(widthDp = 390, heightDp = 700)
+@Composable
+private fun HoldOverlayPreview() = RoomiePreview {
+    val note = FakeRoomieRepository.demoState().notes.first()
+    val bounds = Rect(Offset(300f, 600f), Size(420f, 420f))
+    val targets = holdTargets(bounds, overlayWidth = 1080f, actions = holdActionsFor(isMine = true))
+    HoldOverlay(
+        note = note,
+        authorName = "Leah",
+        pinned = true,
+        size = StickySize.Large,
+        bounds = bounds,
+        targets = targets,
+        highlighted = HoldAction.entries.first(),
+        onPick = {},
+        onDismiss = {},
+    )
+}

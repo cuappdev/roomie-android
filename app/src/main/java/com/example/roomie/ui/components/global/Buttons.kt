@@ -7,6 +7,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,6 +27,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -36,6 +38,7 @@ import com.example.roomie.ui.theme.BrandGradient
 import com.example.roomie.ui.theme.ButtonBorder
 import com.example.roomie.ui.theme.Danger
 import com.example.roomie.ui.theme.GlassButtonBorder
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Surface
@@ -210,3 +213,28 @@ fun SettingsAction(onClick: () -> Unit) = IconAction(R.drawable.ic_settings, str
 @Composable
 fun DangerButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, @DrawableRes icon: Int? = null) =
     SecondaryButton(text, onClick, modifier, icon, contentColor = Danger)
+
+/** Every button style on one canvas, so they can be compared side by side. */
+@Preview(widthDp = 390)
+@Composable
+private fun ButtonsPreview() = RoomiePreview(padding = 16.dp) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        PrimaryButton("Primary", {})
+        PrimaryButton("Primary, gradient", {}, gradient = true)
+        PrimaryButton("Primary, disabled", {}, enabled = false)
+        SecondaryButton("Secondary", {}, icon = R.drawable.ic_plus_small)
+        SecondaryButton("Secondary, glass", {}, glass = true)
+        DangerButton("Danger", {})
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            PillButton("Pill", {})
+            TextAction("Text action", {})
+            IconAction(R.drawable.ic_info, "Info", {})
+            SettingsAction {}
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            InlineAddButton({})
+            InlineAddButton({}, gradient = true)
+            InlineAddButton({}, enabled = false)
+        }
+    }
+}

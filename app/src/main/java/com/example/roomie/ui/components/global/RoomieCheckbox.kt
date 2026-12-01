@@ -2,7 +2,9 @@ package com.example.roomie.ui.components.global
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
@@ -17,9 +19,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.roomie.R
 import com.example.roomie.ui.theme.BrandBrown
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.Surface
 
 /** 24dp rounded checkbox with a 44dp touch target. */
@@ -49,5 +53,14 @@ fun RoomieCheckbox(
         ) {
             if (checked) Icon(painterResource(R.drawable.ic_check_small), null, Modifier.size(14.dp), tint = Surface)
         }
+    }
+}
+
+@Preview
+@Composable
+private fun RoomieCheckboxPreview() = RoomiePreview(padding = 16.dp) {
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        RoomieCheckbox(checked = false, onCheckedChange = {}, contentDescription = "Not done")
+        RoomieCheckbox(checked = true, onCheckedChange = {}, contentDescription = "Done")
     }
 }

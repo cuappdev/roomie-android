@@ -28,12 +28,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.roomie.R
 import com.example.roomie.ui.theme.GlassButtonBorder
 import com.example.roomie.ui.theme.PeachPill
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.Surface
 import kotlinx.coroutines.launch
@@ -126,4 +128,15 @@ fun ShareInviteButton(
             context.startActivity(Intent.createChooser(send, chooserTitle))
         },
     )
+}
+
+@Preview(widthDp = 390)
+@Composable
+private fun InviteCodePreview() = RoomiePreview(padding = 16.dp) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        InviteCodeCard("K7Q2PX")
+        InviteCodeCard("K7Q2PX", glass = true)
+        ShareInviteButton("Maple House", "K7Q2PX")
+        ShareInviteButton("Maple House", "K7Q2PX", glass = true)
+    }
 }

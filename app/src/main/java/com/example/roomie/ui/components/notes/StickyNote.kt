@@ -32,13 +32,16 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.roomie.R
+import com.example.roomie.data.FakeRoomieRepository
 import com.example.roomie.data.Note
 import com.example.roomie.data.Tack
 import com.example.roomie.ui.theme.Poppins
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.ShadowBrown
 import com.example.roomie.ui.theme.StickyText
@@ -225,5 +228,32 @@ fun TackView(tack: Tack, modifier: Modifier = Modifier) {
                     CircleShape,
                 ),
         )
+    }
+}
+
+@Preview(widthDp = 390)
+@Composable
+private fun StickyNotePreview() = RoomiePreview(padding = 24.dp) {
+    val notes = FakeRoomieRepository.demoState().notes
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        StickySize.entries.forEachIndexed { i, size ->
+            StickyNote(
+                note = notes[i % notes.size],
+                authorName = "Leah",
+                pinned = i == 0,
+                size = size,
+                tilt = tiltFor(size, i),
+                onClick = {},
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun TackViewPreview() = RoomiePreview(padding = 16.dp) {
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Tack.entries.forEach { TackView(it) }
+        DueChip("Due Fri")
     }
 }

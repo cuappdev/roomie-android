@@ -1,6 +1,7 @@
 package com.example.roomie.ui.components.global
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,8 +16,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.example.roomie.ui.theme.Background
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.Surface
 
@@ -46,5 +50,14 @@ fun RoomieHeader(
     ) {
         Text(title, style = titleStyle, modifier = Modifier.weight(1f).semantics { heading() })
         trailing()
+    }
+}
+
+@Preview(widthDp = 390)
+@Composable
+private fun RoomieHeaderPreview() = RoomiePreview {
+    Column {
+        RoomieHeader("Shopping") { SettingsAction {} }
+        RoomieHeader("Good morning, Alex", background = Background, titleStyle = RoomieType.greeting)
     }
 }

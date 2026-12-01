@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -20,10 +21,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.roomie.R
+import com.example.roomie.data.FakeRoomieRepository
 import com.example.roomie.ui.theme.BrandBrown
 import com.example.roomie.ui.theme.CorkInner
+import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.Tan
 
 /** Tan-framed cork board. The edit button sits in the top-right corner, as in the design. */
@@ -72,5 +76,22 @@ fun CorkBoard(
                 )
             }
         }
+    }
+}
+
+@Preview(widthDp = 390)
+@Composable
+private fun CorkBoardPreview() = RoomiePreview(padding = 16.dp) {
+    val note = FakeRoomieRepository.demoState().notes.first()
+    CorkBoard(Modifier.height(220.dp), onEdit = {}, elevated = true) {
+        StickyNote(
+            note = note,
+            authorName = "Leah",
+            pinned = true,
+            size = StickySize.Medium,
+            tilt = -2f,
+            onClick = {},
+            modifier = Modifier.align(Alignment.Center),
+        )
     }
 }
