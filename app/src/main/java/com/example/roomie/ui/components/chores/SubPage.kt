@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.roomie.ui.theme.Background
 import com.example.roomie.ui.theme.RoomiePreview
@@ -20,7 +21,7 @@ import com.example.roomie.ui.theme.RoomieType
 
 /** Scrolling cream page for the chore sub-pages (details, rotations). */
 @Composable
-internal fun SubPage(spacing: Int = 16, content: @Composable ColumnScope.() -> Unit) {
+internal fun SubPage(spacing: Dp = 16.dp, content: @Composable ColumnScope.() -> Unit) {
     Column(
         Modifier
             .fillMaxSize()
@@ -28,7 +29,7 @@ internal fun SubPage(spacing: Int = 16, content: @Composable ColumnScope.() -> U
             .verticalScroll(rememberScrollState())
             .statusBarsPadding()
             .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 28.dp),
-        verticalArrangement = Arrangement.spacedBy(spacing.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing),
         content = content,
     )
 }

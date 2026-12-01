@@ -70,7 +70,7 @@ private fun EditRotationContent(
     val draft = ui.draft
     val dueDay = ui.dueDay.getDisplayName(TextStyle.FULL, currentLocale())
 
-    SubPage(spacing = 12) {
+    SubPage(spacing = 12.dp) {
         BackLink(stringResource(R.string.back), onBack)
         BrownHeaderCard(ui.title, stringResource(R.string.edit_rotation_subtitle, dueDay))
         GlassSection(stringResource(R.string.edit_rotation_people_schedule)) {

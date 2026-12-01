@@ -56,7 +56,7 @@ private fun ManageRotationsContent(
     onBack: () -> Unit = {},
     onOpenRotation: (String) -> Unit = {},
 ) {
-    SubPage(spacing = 12) {
+    SubPage(spacing = 12.dp) {
         BackLink(stringResource(R.string.chores_back_to_chores), onBack)
         BrownHeaderCard(
             stringResource(R.string.chores_manage_rotations),
