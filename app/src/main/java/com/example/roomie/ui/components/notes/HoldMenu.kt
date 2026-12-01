@@ -45,6 +45,7 @@ import com.example.roomie.R
 import com.example.roomie.data.Note
 import com.example.roomie.ui.components.global.WhiteBorderWidth
 import com.example.roomie.ui.theme.BrandBrown
+import com.example.roomie.ui.theme.HoldScrim
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.Surface
 import kotlin.math.hypot
@@ -58,8 +59,6 @@ enum class HoldAction(val icon: Int, @StringRes val title: Int, @StringRes val h
 /** What a held note offers: your own notes can be edited and deleted; anyone's can be pinned. */
 fun holdActionsFor(isMine: Boolean): List<HoldAction> =
     if (isMine) listOf(HoldAction.Edit, HoldAction.Delete, HoldAction.Pin) else listOf(HoldAction.Pin)
-
-internal val HoldScrim = Color(0xD60A0908)
 
 /**
  * Tap opens the note; press and hold lifts it into the action menu. The finger can keep moving after

@@ -74,3 +74,11 @@ val TanButtonStart = Color(0xFFF6EDDD)
 val TanButtonEnd = Color(0xFFDAC3A1)
 val TanButtonText = Color(0xFF614024)
 val HeaderCardBorder = Color(0xFF804306)
+
+// Bottom navigation glass, over the cream background.
+val NavGlassStart = Color(0x29FFFCF7)
+val NavGlassEnd = Color(0x1CF0E0C7)
+
+// Note board: the dimmed backdrop behind the hold menu, and the inline editor's buttons.
+val HoldScrim = Color(0xD60A0908)
+val EditButtonFill = Color(0xFFFFFAF2)

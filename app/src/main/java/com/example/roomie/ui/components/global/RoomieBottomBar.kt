@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.roomie.R
 import com.example.roomie.ui.theme.Background
+import com.example.roomie.ui.theme.NavGlassEnd
+import com.example.roomie.ui.theme.NavGlassStart
 import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Tan
@@ -44,7 +46,7 @@ enum class RoomieTab(@StringRes val label: Int, val icon: Int, val activeIcon: I
     Profile(R.string.tab_profile, R.drawable.ic_tab_profile, R.drawable.ic_tab_profile_active, 20.dp),
 }
 
-private val NavGlass = Brush.verticalGradient(listOf(Color(0x29FFFCF7), Color(0x1CF0E0C7)))
+private val NavGlass = Brush.verticalGradient(listOf(NavGlassStart, NavGlassEnd))
 
 /**
  * "Roomie / Navigation": five icon-only tabs on warm glass. The active tab gets a soft tan pill and

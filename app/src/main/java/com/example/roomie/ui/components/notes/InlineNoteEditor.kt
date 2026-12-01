@@ -59,6 +59,8 @@ import com.example.roomie.data.NoteRules
 import com.example.roomie.ui.components.global.BrandGradient
 import com.example.roomie.ui.components.global.RoomieInlineCalendar
 import com.example.roomie.ui.theme.BrandBrown
+import com.example.roomie.ui.theme.EditButtonFill
+import com.example.roomie.ui.theme.HoldScrim
 import com.example.roomie.ui.theme.Poppins
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.Surface
@@ -66,8 +68,6 @@ import com.example.roomie.ui.theme.Tan
 import com.example.roomie.ui.theme.TextPrimary
 import com.example.roomie.util.shortLabel
 import java.time.LocalDate
-
-private val EditButtonFill = Color(0xFFFFFAF2)
 
 /**
  * "Inline Edit": the note opens large over the dimmed board with the keyboard up. Cancel and Save
