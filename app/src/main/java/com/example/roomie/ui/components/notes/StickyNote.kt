@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.roomie.R
@@ -56,13 +57,13 @@ import com.example.roomie.util.shortLabel
 enum class StickySize(
     val width: Dp,
     val height: Dp,
-    val fontSize: Float,
-    val lineHeight: Float,
-    val authorLineHeight: Float,
+    val fontSize: TextUnit,
+    val lineHeight: TextUnit,
+    val authorLineHeight: TextUnit,
 ) {
-    Small(96.dp, 84.dp, 11f, 14f, 13.2f),
-    Medium(96.dp, 106.dp, 11.5f, 14.72f, 13.8f),
-    Large(140.dp, 120.dp, 14f, 17.92f, 16.8f),
+    Small(96.dp, 84.dp, 11.sp, 14.sp, 13.2.sp),
+    Medium(96.dp, 106.dp, 11.5.sp, 14.72.sp, 13.8.sp),
+    Large(140.dp, 120.dp, 14.sp, 17.92.sp, 16.8.sp),
 }
 
 // Slight hand-placed tilts, cycled through so the board looks pinned up by people.
@@ -96,8 +97,8 @@ fun StickyNote(
     val text =
         TextStyle(
             fontFamily = Poppins,
-            fontSize = size.fontSize.sp,
-            lineHeight = size.lineHeight.sp,
+            fontSize = size.fontSize,
+            lineHeight = size.lineHeight,
             color = StickyText,
         )
     val description = listOfNotNull(
@@ -135,7 +136,7 @@ fun StickyNote(
             Spacer(Modifier.weight(1f))
             Text(
                 stringResource(R.string.note_author, authorName),
-                style = text.copy(lineHeight = size.authorLineHeight.sp),
+                style = text.copy(lineHeight = size.authorLineHeight),
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.End,
                 maxLines = 1,
