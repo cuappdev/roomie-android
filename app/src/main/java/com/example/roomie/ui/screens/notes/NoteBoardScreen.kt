@@ -81,7 +81,6 @@ import com.example.roomie.viewmodel.notes.NoteItem
 import com.example.roomie.viewmodel.notes.NotesViewModel
 import com.example.roomie.viewmodel.notes.noteBoardUiState
 import com.example.roomie.viewmodel.notes.openNote
-import com.example.roomie.viewmodel.notes.pinsFull
 import java.time.LocalDate
 
 @Composable
