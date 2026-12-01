@@ -27,6 +27,7 @@ import com.example.roomie.ui.components.global.TextAction
 import com.example.roomie.ui.theme.Danger
 import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
+import com.example.roomie.util.currentLocale
 import com.example.roomie.util.weekOfLabel
 import com.example.roomie.viewmodel.chores.EditRotationEvent
 import com.example.roomie.viewmodel.chores.EditRotationUiState
@@ -34,7 +35,6 @@ import com.example.roomie.viewmodel.chores.EditRotationViewModel
 import com.example.roomie.viewmodel.chores.editRotationUiState
 import java.time.LocalDate
 import java.time.format.TextStyle
-import java.util.Locale
 
 /** "Edit rotation": change people and pace from a future week, with a preview of the next turns. */
 @Composable
@@ -68,7 +68,7 @@ private fun EditRotationContent(
     onDelete: () -> Unit = {},
 ) {
     val draft = ui.draft
-    val dueDay = ui.dueDay.getDisplayName(TextStyle.FULL, Locale.US)
+    val dueDay = ui.dueDay.getDisplayName(TextStyle.FULL, currentLocale())
 
     SubPage(spacing = 12) {
         BackLink(stringResource(R.string.back), onBack)

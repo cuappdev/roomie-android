@@ -46,13 +46,13 @@ import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Surface
 import com.example.roomie.ui.theme.Tan
 import com.example.roomie.ui.theme.TextPrimary
+import com.example.roomie.util.currentLocale
 import com.example.roomie.util.fullLabel
 import com.example.roomie.util.label
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.TextStyle
-import java.util.Locale
 
 private val CalendarDayFill = Brush.linearGradient(listOf(CalendarDayStart, CalendarDayEnd))
 
@@ -107,7 +107,7 @@ fun RoomieInlineCalendar(
             MonthArrow("›", stringResource(R.string.calendar_next_month), true) { month = month.plusMonths(1) }
         }
         Row(Modifier.fillMaxWidth().height(20.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            WEEK.map { it.getDisplayName(TextStyle.NARROW, Locale.getDefault()) }.forEach {
+            WEEK.map { it.getDisplayName(TextStyle.NARROW, currentLocale()) }.forEach {
                 Text(it, style = RoomieType.rowMeta, textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
             }
         }

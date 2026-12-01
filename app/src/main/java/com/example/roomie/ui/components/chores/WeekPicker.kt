@@ -44,10 +44,10 @@ import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Surface
 import com.example.roomie.ui.theme.TextPrimary
 import com.example.roomie.ui.theme.TextSecondary
+import com.example.roomie.util.currentLocale
 import com.example.roomie.util.weekRangeLabel
 import java.time.LocalDate
 import java.time.format.TextStyle
-import java.util.Locale
 
 private val DayFill = Brush.linearGradient(listOf(CalendarDayStart, CalendarDayEnd))
 private val TodayFill = Brush.linearGradient(listOf(CalendarSelectedStart, CalendarSelectedEnd))
@@ -134,7 +134,7 @@ internal fun WeekPicker(
                         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
                     ) {
                         Text(
-                            day.dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault()),
+                            day.dayOfWeek.getDisplayName(TextStyle.NARROW, currentLocale()),
                             style = RoomieType.rowMeta.copy(
                                 color = if (isToday) Surface else TextSecondary,
                                 lineHeight = 16.sp,

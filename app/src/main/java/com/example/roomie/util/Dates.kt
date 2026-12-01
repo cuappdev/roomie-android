@@ -1,6 +1,8 @@
 package com.example.roomie.util
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.example.roomie.R
@@ -11,6 +13,11 @@ import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
+
+/** The app's current locale, read so composables update when the language changes. */
+@Composable
+@ReadOnlyComposable
+fun currentLocale(): Locale = LocalConfiguration.current.locales[0]
 
 // Date formats follow the phone's language; the patterns keep the design's order and length.
 private fun pattern(p: String) = DateTimeFormatter.ofPattern(p, Locale.getDefault())
