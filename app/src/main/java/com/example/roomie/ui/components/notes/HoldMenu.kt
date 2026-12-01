@@ -43,11 +43,11 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.example.roomie.R
 import com.example.roomie.data.Note
-import com.example.roomie.ui.components.global.WhiteBorderWidth
 import com.example.roomie.ui.theme.BrandBrown
 import com.example.roomie.ui.theme.HoldScrim
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.Surface
+import com.example.roomie.ui.theme.WhiteBorderWidth
 import kotlin.math.hypot
 
 enum class HoldAction(val icon: Int, @StringRes val title: Int, @StringRes val hint: Int) {

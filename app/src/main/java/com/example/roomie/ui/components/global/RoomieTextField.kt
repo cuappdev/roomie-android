@@ -31,7 +31,6 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.roomie.ui.components.notes.color
 import com.example.roomie.ui.theme.Border
 import com.example.roomie.ui.theme.BrandBrown
 import com.example.roomie.ui.theme.Danger

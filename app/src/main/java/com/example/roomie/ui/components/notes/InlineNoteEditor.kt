@@ -56,9 +56,9 @@ import androidx.compose.ui.unit.sp
 import com.example.roomie.R
 import com.example.roomie.data.Note
 import com.example.roomie.data.NoteRules
-import com.example.roomie.ui.components.global.BrandGradient
 import com.example.roomie.ui.components.global.RoomieInlineCalendar
 import com.example.roomie.ui.theme.BrandBrown
+import com.example.roomie.ui.theme.BrandGradient
 import com.example.roomie.ui.theme.EditButtonFill
 import com.example.roomie.ui.theme.HoldScrim
 import com.example.roomie.ui.theme.Poppins
@@ -66,6 +66,7 @@ import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.Surface
 import com.example.roomie.ui.theme.Tan
 import com.example.roomie.ui.theme.TextPrimary
+import com.example.roomie.ui.theme.color
 import com.example.roomie.util.shortLabel
 import java.time.LocalDate
 

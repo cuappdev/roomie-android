@@ -40,14 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.roomie.R
 import com.example.roomie.data.Note
-import com.example.roomie.data.NoteColor
 import com.example.roomie.data.Tack
-import com.example.roomie.ui.theme.NoteBlue
-import com.example.roomie.ui.theme.NoteGreen
-import com.example.roomie.ui.theme.NotePeach
-import com.example.roomie.ui.theme.NotePink
-import com.example.roomie.ui.theme.NotePurple
-import com.example.roomie.ui.theme.NoteYellow
 import com.example.roomie.ui.theme.Poppins
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.ShadowBrown
@@ -55,17 +48,9 @@ import com.example.roomie.ui.theme.StickyText
 import com.example.roomie.ui.theme.TackBlue
 import com.example.roomie.ui.theme.TackGreen
 import com.example.roomie.ui.theme.TackRed
+import com.example.roomie.ui.theme.color
 import com.example.roomie.util.monthDayLabel
 import com.example.roomie.util.shortLabel
-
-fun NoteColor.color(): Color = when (this) {
-    NoteColor.Yellow -> NoteYellow
-    NoteColor.Peach -> NotePeach
-    NoteColor.Green -> NoteGreen
-    NoteColor.Pink -> NotePink
-    NoteColor.Purple -> NotePurple
-    NoteColor.Blue -> NoteBlue
-}
 
 /** The three sticky sizes in the design: Home preview, dense board (3 columns) and roomy board (2 columns). */
 enum class StickySize(

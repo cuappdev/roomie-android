@@ -35,7 +35,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.roomie.R
-import com.example.roomie.ui.components.global.WhiteBorderWidth
 import com.example.roomie.ui.theme.Background
 import com.example.roomie.ui.theme.Border
 import com.example.roomie.ui.theme.GlassFaintEnd
@@ -47,6 +46,7 @@ import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Surface
 import com.example.roomie.ui.theme.TextPrimary
 import com.example.roomie.ui.theme.TextSecondary
+import com.example.roomie.ui.theme.WhiteBorderWidth
 
 /** Faint tan glass fill shared by the chores controls. */
 internal val GlassFaint = Brush.horizontalGradient(listOf(GlassFaintStart, GlassFaintEnd))

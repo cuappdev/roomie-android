@@ -21,6 +21,7 @@ import com.example.roomie.ui.components.global.TextAction
 import com.example.roomie.ui.theme.Poppins
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.StickyText
+import com.example.roomie.ui.theme.color
 import com.example.roomie.util.shortLabel
 
 /** Full note, opened by tapping a sticky (stickies cut off after 3 lines). */

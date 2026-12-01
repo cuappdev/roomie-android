@@ -14,9 +14,7 @@ import com.example.roomie.ui.theme.GlassBorder
 import com.example.roomie.ui.theme.GlassEnd
 import com.example.roomie.ui.theme.GlassStart
 import com.example.roomie.ui.theme.ShadowWarm
-
-/** White borders thinner than this disappear against the cream background. */
-val WhiteBorderWidth = 2.dp
+import com.example.roomie.ui.theme.WhiteBorderWidth
 
 /** Warm translucent card from the onboarding refresh: tan gradient, light border, soft shadow. */
 fun Modifier.glassSurface(

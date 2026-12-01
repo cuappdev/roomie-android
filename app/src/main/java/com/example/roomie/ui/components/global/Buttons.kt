@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -33,22 +32,13 @@ import androidx.compose.ui.unit.sp
 import com.example.roomie.R
 import com.example.roomie.ui.theme.Border
 import com.example.roomie.ui.theme.BrandBrown
+import com.example.roomie.ui.theme.BrandGradient
 import com.example.roomie.ui.theme.ButtonBorder
-import com.example.roomie.ui.theme.ButtonGradientEnd
-import com.example.roomie.ui.theme.ButtonGradientMid
-import com.example.roomie.ui.theme.ButtonGradientStart
 import com.example.roomie.ui.theme.Danger
 import com.example.roomie.ui.theme.GlassButtonBorder
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Surface
-
-/** The brand brown gradient used by primary buttons and the rotation header cards. */
-val BrandGradient = Brush.horizontalGradient(
-    0f to ButtonGradientStart,
-    0.375f to ButtonGradientMid,
-    0.908f to ButtonGradientEnd,
-)
 
 /** Brown gradient fill with a half-alpha border and soft drop shadow (onboarding refresh). */
 private fun Modifier.gradientFill(shape: RoundedCornerShape): Modifier = this

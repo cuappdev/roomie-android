@@ -22,14 +22,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.example.roomie.ui.components.global.BrandGradient
-import com.example.roomie.ui.components.global.WhiteBorderWidth
 import com.example.roomie.ui.theme.Background
 import com.example.roomie.ui.theme.BrandBrown
+import com.example.roomie.ui.theme.BrandGradient
 import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Surface
+import com.example.roomie.ui.theme.WhiteBorderWidth
 
 /** Two- or three-way pill switch ("My Chores / All Chores", "Assign Once / Rotate Weekly"). */
 @Composable

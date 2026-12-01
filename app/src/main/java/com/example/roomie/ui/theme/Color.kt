@@ -1,6 +1,8 @@
 package com.example.roomie.ui.theme
 
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.example.roomie.data.NoteColor
 
 // Design tokens from the Roomie Figma file ("MVP Design", color/* variables).
 val BrandBrown = Color(0xFF8A6846)
@@ -82,3 +84,20 @@ val NavGlassEnd = Color(0x1CF0E0C7)
 // Note board: the dimmed backdrop behind the hold menu, and the inline editor's buttons.
 val HoldScrim = Color(0xD60A0908)
 val EditButtonFill = Color(0xFFFFFAF2)
+
+/** The brand brown gradient used by primary buttons and the rotation header cards. */
+val BrandGradient = Brush.horizontalGradient(
+    0f to ButtonGradientStart,
+    0.375f to ButtonGradientMid,
+    0.908f to ButtonGradientEnd,
+)
+
+/** Paper colour for a sticky note. */
+fun NoteColor.color(): Color = when (this) {
+    NoteColor.Yellow -> NoteYellow
+    NoteColor.Peach -> NotePeach
+    NoteColor.Green -> NoteGreen
+    NoteColor.Pink -> NotePink
+    NoteColor.Purple -> NotePurple
+    NoteColor.Blue -> NoteBlue
+}

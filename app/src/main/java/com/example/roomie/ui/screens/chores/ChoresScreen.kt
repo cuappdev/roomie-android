@@ -48,7 +48,6 @@ import com.example.roomie.ui.components.chores.SegmentedControl
 import com.example.roomie.ui.components.chores.WeekPicker
 import com.example.roomie.ui.components.global.RoomieHeader
 import com.example.roomie.ui.components.global.SettingsAction
-import com.example.roomie.ui.components.global.WhiteBorderWidth
 import com.example.roomie.ui.theme.Background
 import com.example.roomie.ui.theme.CalendarDayEnd
 import com.example.roomie.ui.theme.CalendarDayStart
@@ -56,6 +55,7 @@ import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Tan
+import com.example.roomie.ui.theme.WhiteBorderWidth
 import com.example.roomie.util.weekRangeLabel
 import com.example.roomie.viewmodel.chores.AddChoreEvent
 import com.example.roomie.viewmodel.chores.ChoresUiState

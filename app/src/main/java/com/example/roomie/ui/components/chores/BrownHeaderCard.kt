@@ -16,8 +16,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.roomie.ui.components.global.BrandGradient
 import com.example.roomie.ui.theme.Background
+import com.example.roomie.ui.theme.BrandGradient
 import com.example.roomie.ui.theme.HeaderCardBorder
 import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType

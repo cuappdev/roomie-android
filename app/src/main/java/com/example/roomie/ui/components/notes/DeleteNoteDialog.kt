@@ -28,7 +28,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.roomie.R
 import com.example.roomie.data.Note
-import com.example.roomie.ui.components.global.WhiteBorderWidth
 import com.example.roomie.ui.theme.CorkInner
 import com.example.roomie.ui.theme.Danger
 import com.example.roomie.ui.theme.GlassFaintEnd
@@ -38,6 +37,7 @@ import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Surface
 import com.example.roomie.ui.theme.Tan
 import com.example.roomie.ui.theme.TextPrimary
+import com.example.roomie.ui.theme.WhiteBorderWidth
 
 /** "Delete Note / Confirm". */
 @Composable

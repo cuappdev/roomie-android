@@ -37,6 +37,7 @@ import com.example.roomie.ui.theme.NavGlassStart
 import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Tan
+import com.example.roomie.ui.theme.WhiteBorderWidth
 
 enum class RoomieTab(@StringRes val label: Int, val icon: Int, val activeIcon: Int, val iconSize: Dp = 24.dp) {
     Home(R.string.tab_home, R.drawable.ic_tab_home, R.drawable.ic_tab_home_active),

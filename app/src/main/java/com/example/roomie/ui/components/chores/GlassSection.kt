@@ -51,15 +51,6 @@ fun GlassSection(title: String, modifier: Modifier = Modifier, content: @Composa
     }
 }
 
-/** 12sp label above a chores form control. */
-@Composable
-fun ChoreField(label: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(label, style = RoomieType.onboardingLabel)
-        content()
-    }
-}
-
 @Preview
 @Composable
 private fun GlassSectionPreview() = RoomiePreview(padding = 16.dp) {
