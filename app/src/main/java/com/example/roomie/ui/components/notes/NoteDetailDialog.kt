@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -20,7 +18,6 @@ import com.example.roomie.R
 import com.example.roomie.data.Note
 import com.example.roomie.data.NoteRules
 import com.example.roomie.ui.components.global.TextAction
-import com.example.roomie.ui.theme.Danger
 import com.example.roomie.ui.theme.Poppins
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.StickyText
