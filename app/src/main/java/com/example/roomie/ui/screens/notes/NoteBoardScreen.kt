@@ -220,36 +220,12 @@ private fun NoteBoardContent(
                         )
                     }
                 }
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    if (ui.showingOlder) {
-                        TextAction(
-                            stringResource(R.string.notes_back_to_board),
-                            { onShowOlder(false) },
-                            style = RoomieType.linkButton.copy(fontSize = 14.sp),
-                        )
-                    } else if (ui.olderCount > 0) {
-                        Row(
-                            Modifier.height(44.dp).clickable(role = Role.Button) { onShowOlder(true) },
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                stringResource(R.string.notes_older_count, ui.olderCount),
-                                style = RoomieType.linkButton.copy(fontSize = 14.sp),
-                            )
-                            Icon(
-                                painterResource(R.drawable.ic_chevron_right_small),
-                                null,
-                                Modifier.size(16.dp),
-                                tint = Color.Unspecified,
-                            )
-                        }
-                    }
-                    Box(Modifier.weight(1f))
-                    IconAction(R.drawable.ic_info, stringResource(R.string.notes_how_it_works), {
-                        showOrderInfo = true
-                    }, iconSize = 20.dp)
-                }
+                BoardFooter(
+                    showingOlder = ui.showingOlder,
+                    olderCount = ui.olderCount,
+                    onShowOlder = onShowOlder,
+                    onShowInfo = { showOrderInfo = true },
+                )
             }
         }
 
@@ -285,25 +261,7 @@ private fun NoteBoardContent(
 
     ui.deleting?.let { DeleteNoteDialog(it.note, onCancel = onCancelDelete, onDelete = onConfirmDelete) }
 
-    if (showOrderInfo) {
-        AlertDialog(
-            onDismissRequest = { showOrderInfo = false },
-            containerColor = Background,
-            title = { Text(stringResource(R.string.notes_how_it_works), style = RoomieType.sheetTitle) },
-            text = {
-                Text(
-                    stringResource(
-                        R.string.notes_how_it_works_body,
-                        NoteRules.MAX_PINS,
-                        NoteRules.PIN_DAYS,
-                        NoteRules.OLDER_AFTER_DAYS,
-                    ),
-                    style = RoomieType.body,
-                )
-            },
-            confirmButton = { TextAction(stringResource(R.string.notes_got_it), { showOrderInfo = false }) },
-        )
-    }
+    if (showOrderInfo) OrderInfoDialog(onDismiss = { showOrderInfo = false })
 
     ui.openNote?.let { open ->
         NoteDetailDialog(
@@ -317,6 +275,63 @@ private fun NoteBoardContent(
             onDismiss = onCloseNote,
         )
     }
+}
+
+/** Below the board: "Back to board" or "N older notes ›" on the left, the how-it-works button on the right. */
+@Composable
+private fun BoardFooter(
+    showingOlder: Boolean,
+    olderCount: Int,
+    onShowOlder: (Boolean) -> Unit,
+    onShowInfo: () -> Unit,
+) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        if (showingOlder) {
+            TextAction(
+                stringResource(R.string.notes_back_to_board),
+                { onShowOlder(false) },
+                style = RoomieType.linkButton.copy(fontSize = 14.sp),
+            )
+        } else if (olderCount > 0) {
+            OlderNotesLink(olderCount, onClick = { onShowOlder(true) })
+        }
+        Box(Modifier.weight(1f))
+        IconAction(R.drawable.ic_info, stringResource(R.string.notes_how_it_works), onShowInfo, iconSize = 20.dp)
+    }
+}
+
+@Composable
+private fun OlderNotesLink(count: Int, onClick: () -> Unit) {
+    Row(
+        Modifier.height(44.dp).clickable(role = Role.Button, onClick = onClick),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.notes_older_count, count), style = RoomieType.linkButton.copy(fontSize = 14.sp))
+        Icon(painterResource(R.drawable.ic_chevron_right_small), null, Modifier.size(16.dp), tint = Color.Unspecified)
+    }
+}
+
+/** Explains the board's rules: how many notes can be pinned, for how long, and when notes move to "older". */
+@Composable
+private fun OrderInfoDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Background,
+        title = { Text(stringResource(R.string.notes_how_it_works), style = RoomieType.sheetTitle) },
+        text = {
+            Text(
+                stringResource(
+                    R.string.notes_how_it_works_body,
+                    NoteRules.MAX_PINS,
+                    NoteRules.PIN_DAYS,
+                    NoteRules.OLDER_AFTER_DAYS,
+                ),
+                style = RoomieType.body,
+            )
+        },
+        confirmButton = { TextAction(stringResource(R.string.notes_got_it), onDismiss) },
+    )
 }
 
 /** How close the finger has to be to a hold action to pick it. */
