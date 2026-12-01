@@ -15,19 +15,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.example.roomie.ui.theme.Background
+import com.example.roomie.ui.components.global.designShadow
 import com.example.roomie.ui.theme.BrandBrown
 import com.example.roomie.ui.theme.BrandGradient
+import com.example.roomie.ui.theme.GlassFaint
 import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
-import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Surface
 import com.example.roomie.ui.theme.WhiteBorderWidth
 
@@ -41,20 +40,16 @@ fun SegmentedControl(
     height: Dp = 42.dp,
     corner: Dp = 12.dp,
     innerCorner: Dp = 8.dp,
+    unselectedWeight: FontWeight = FontWeight.Medium,
+    shadow: Boolean = true,
 ) {
     val shape = RoundedCornerShape(corner)
     Row(
         modifier
             .fillMaxWidth()
             .height(height)
-            .shadow(
-                2.dp,
-                shape,
-                ambientColor = ShadowWarm.copy(alpha = 0.06f),
-                spotColor = ShadowWarm.copy(alpha = 0.06f),
-            )
+            .then(if (shadow) Modifier.designShadow(shape, alpha = 0.06f, y = 2.dp, blur = 3.dp) else Modifier)
             .clip(shape)
-            .background(Background)
             .background(GlassFaint)
             .border(WhiteBorderWidth, Color.White.copy(alpha = 0.85f), shape)
             .padding(4.dp),
@@ -75,7 +70,7 @@ fun SegmentedControl(
                     option,
                     style = RoomieType.rowMeta.copy(
                         color = if (selected) Surface else BrandBrown,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                        fontWeight = if (selected) FontWeight.SemiBold else unselectedWeight,
                     ),
                 )
             }

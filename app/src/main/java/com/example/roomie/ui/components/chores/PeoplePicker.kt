@@ -39,6 +39,7 @@ import com.example.roomie.data.FakeRoomieRepository
 import com.example.roomie.data.Roommate
 import com.example.roomie.ui.components.global.BuddyAvatar
 import com.example.roomie.ui.theme.CorkInner
+import com.example.roomie.ui.theme.GlassFaint
 import com.example.roomie.ui.theme.NoteGreen
 import com.example.roomie.ui.theme.NotePink
 import com.example.roomie.ui.theme.NotePurple

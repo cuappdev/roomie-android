@@ -44,11 +44,15 @@ import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Surface
 
 /** Brown gradient fill with a half-alpha border and soft drop shadow (onboarding refresh). */
-private fun Modifier.gradientFill(shape: RoundedCornerShape): Modifier = this
+private fun Modifier.gradientFill(
+    shape: RoundedCornerShape,
+    borderColor: Color = ButtonBorder,
+    borderWidth: Dp = 1.dp,
+): Modifier = this
     .shadow(3.dp, shape, ambientColor = ShadowWarm.copy(alpha = 0.1f), spotColor = ShadowWarm.copy(alpha = 0.1f))
     .clip(shape)
     .background(BrandGradient)
-    .border(1.dp, ButtonBorder, shape)
+    .border(borderWidth, borderColor, shape)
 
 /** Full-width brown call to action ("Next", "Sign in", "Post note"). [gradient] uses the refreshed style. */
 @Composable
@@ -62,14 +66,23 @@ fun PrimaryButton(
     corner: Dp = 12.dp,
     @DrawableRes icon: Int? = null,
     textStyle: TextStyle = RoomieType.primaryButton,
+    borderColor: Color = ButtonBorder,
+    borderWidth: Dp = 1.dp,
+    disabledAlpha: Float = 0.5f,
 ) {
     val shape = RoundedCornerShape(corner)
     Row(
         modifier
             .fillMaxWidth()
             .height(height)
-            .alpha(if (enabled) 1f else 0.5f)
-            .then(if (gradient) Modifier.gradientFill(shape) else Modifier.clip(shape).background(BrandBrown))
+            .alpha(if (enabled) 1f else disabledAlpha)
+            .then(
+                if (gradient) {
+                    Modifier.gradientFill(shape, borderColor, borderWidth)
+                } else {
+                    Modifier.clip(shape).background(BrandBrown)
+                },
+            )
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,

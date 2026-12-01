@@ -25,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -43,17 +42,17 @@ import com.example.roomie.data.ChoreRules
 import com.example.roomie.data.FakeRoomieRepository
 import com.example.roomie.ui.components.chores.AddChoreSheet
 import com.example.roomie.ui.components.chores.ChoreCard
-import com.example.roomie.ui.components.chores.GlassFaint
 import com.example.roomie.ui.components.chores.SegmentedControl
 import com.example.roomie.ui.components.chores.WeekPicker
 import com.example.roomie.ui.components.global.RoomieHeader
 import com.example.roomie.ui.components.global.SettingsAction
+import com.example.roomie.ui.components.global.designShadow
 import com.example.roomie.ui.theme.Background
 import com.example.roomie.ui.theme.CalendarDayEnd
 import com.example.roomie.ui.theme.CalendarDayStart
+import com.example.roomie.ui.theme.GlassFaint
 import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
-import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Tan
 import com.example.roomie.ui.theme.WhiteBorderWidth
 import com.example.roomie.util.weekRangeLabel
@@ -189,14 +188,8 @@ private fun AddChoreBar(onClick: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .height(44.dp)
-            .shadow(
-                3.dp,
-                shape,
-                ambientColor = ShadowWarm.copy(alpha = 0.12f),
-                spotColor = ShadowWarm.copy(alpha = 0.12f),
-            )
+            .designShadow(shape, alpha = 0.12f, y = 3.dp, blur = 4.dp)
             .clip(shape)
-            .background(Background)
             .background(Brush.horizontalGradient(listOf(CalendarDayStart, CalendarDayEnd)))
             .border(WhiteBorderWidth, Color.White.copy(alpha = 0.82f), shape)
             .clickable(role = Role.Button, onClick = onClick)
@@ -215,14 +208,8 @@ private fun SmallGlassButton(text: String, onClick: () -> Unit, modifier: Modifi
     Row(
         modifier
             .height(34.dp)
-            .shadow(
-                2.dp,
-                shape,
-                ambientColor = ShadowWarm.copy(alpha = 0.07f),
-                spotColor = ShadowWarm.copy(alpha = 0.07f),
-            )
+            .designShadow(shape, alpha = 0.07f, y = 2.dp, blur = 5.dp)
             .clip(shape)
-            .background(Background)
             .background(GlassFaint)
             .border(1.dp, Tan.copy(alpha = 0.55f), shape)
             .clickable(role = Role.Button, onClick = onClick)

@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -50,16 +51,15 @@ import com.example.roomie.ui.components.global.RoomieTextField
 import com.example.roomie.ui.components.global.RoommateRow
 import com.example.roomie.ui.components.global.ShareInviteButton
 import com.example.roomie.ui.components.global.TextAction
+import com.example.roomie.ui.components.global.designShadow
 import com.example.roomie.ui.components.global.displayName
 import com.example.roomie.ui.theme.Background
 import com.example.roomie.ui.theme.Border
 import com.example.roomie.ui.theme.BrandBrown
 import com.example.roomie.ui.theme.BrownOutline
 import com.example.roomie.ui.theme.Danger
-import com.example.roomie.ui.theme.GlassLight
-import com.example.roomie.ui.theme.GlassOnWhite
-import com.example.roomie.ui.theme.IdentityButton
-import com.example.roomie.ui.theme.IdentityTint
+import com.example.roomie.ui.theme.GlassFaint
+import com.example.roomie.ui.theme.IdentityFill
 import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.ShadowWarm
@@ -122,11 +122,11 @@ private fun MeContent(
                 AccountButton(
                     stringResource(R.string.me_sign_out),
                     BrandBrown,
-                    GlassLight,
+                    GlassFaint,
                     Modifier.weight(1f),
                     onSignOut,
                 )
-                AccountButton(stringResource(R.string.me_leave_house), Danger, Background, Modifier.weight(1f)) {
+                AccountButton(stringResource(R.string.me_leave_house), Danger, null, Modifier.weight(1f)) {
                     confirmLeave =
                         true
                 }
@@ -189,14 +189,9 @@ private fun IdentityCard(ui: MeUiState, onChangePic: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .shadow(
-                6.dp,
-                shape,
-                ambientColor = ShadowWarm.copy(alpha = 0.13f),
-                spotColor = ShadowWarm.copy(alpha = 0.13f),
-            )
+            .designShadow(shape, alpha = 0.13f, y = 4.dp, blur = 12.dp)
             .clip(shape)
-            .background(IdentityTint)
+            .background(IdentityFill)
             .border(1.dp, TanOutline, shape)
             .padding(horizontal = 16.dp, vertical = 18.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -212,7 +207,7 @@ private fun IdentityCard(ui: MeUiState, onChangePic: () -> Unit) {
             Text(stringResource(R.string.me_profile, ui.netId), style = RoomieType.choreMeta, maxLines = 1)
         }
         val changePic = stringResource(R.string.cd_me_change_pic)
-        OutlineButton(Modifier.size(40.dp), fill = IdentityButton, onClickLabel = changePic, onClick = onChangePic) {
+        OutlineButton(Modifier.size(40.dp), onClickLabel = changePic, onClick = onChangePic) {
             Icon(painterResource(R.drawable.ic_pen), changePic, Modifier.size(20.dp), tint = Color.Unspecified)
         }
     }
@@ -250,7 +245,6 @@ private fun HouseholdCard(ui: MeUiState, onRename: () -> Unit) {
             }
             OutlineButton(
                 Modifier.size(width = 60.dp, height = 36.dp),
-                fill = GlassOnWhite,
                 onClickLabel = stringResource(R.string.me_rename_house),
                 onClick = onRename,
             ) {
@@ -281,7 +275,6 @@ private fun HouseholdCard(ui: MeUiState, onRename: () -> Unit) {
 @Composable
 private fun OutlineButton(
     modifier: Modifier,
-    fill: Color,
     onClickLabel: String,
     onClick: () -> Unit,
     content: @Composable () -> Unit,
@@ -289,14 +282,9 @@ private fun OutlineButton(
     val shape = RoundedCornerShape(12.dp)
     Box(
         modifier
-            .shadow(
-                2.dp,
-                shape,
-                ambientColor = ShadowWarm.copy(alpha = 0.08f),
-                spotColor = ShadowWarm.copy(alpha = 0.08f),
-            )
+            .designShadow(shape, alpha = 0.08f, y = 2.dp, blur = 2.5.dp)
             .clip(shape)
-            .background(fill)
+            .background(GlassFaint)
             .border(1.dp, BrownOutline, shape)
             .clickable(role = Role.Button, onClickLabel = onClickLabel, onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -304,13 +292,13 @@ private fun OutlineButton(
 }
 
 @Composable
-private fun AccountButton(text: String, color: Color, fill: Color, modifier: Modifier, onClick: () -> Unit) {
+private fun AccountButton(text: String, color: Color, fill: Brush?, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     Box(
         modifier
             .height(42.dp)
             .clip(shape)
-            .background(fill)
+            .then(if (fill != null) Modifier.background(fill) else Modifier)
             .border(1.dp, Border, shape)
             .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,

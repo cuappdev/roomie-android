@@ -45,20 +45,14 @@ val ButtonGradientMid = Color(0xFF8A633C)
 val ButtonGradientEnd = Color(0xFF7D4914)
 val ButtonBorder = Color(0x808A6846)
 
-// Glass card fill as rendered in Figma over the cream background.
-val GlassStart = Color(0xFFF3E9DA)
-val GlassEnd = Color(0xFFEEE3D3)
 val GlassBorder = Color(0xD9FFFFFF)
 val GlassButtonBorder = Color(0x59B5926F)
 
 // rgba(87,64,43,…) drop shadows in the refresh.
 val ShadowWarm = Color(0xFF57402B)
 
-// Home & profile refresh, sampled as rendered in Figma over cream / white.
-val GlassLight = Color(0xFFFCF3E5)
-val GlassOnWhite = Color(0xFFF2EDE7)
-val IdentityTint = Color(0xFFE3D5C4)
-val IdentityButton = Color(0xFFDCCDB8)
+// Home & profile refresh.
+val IdentityFill = Color(0x1AC18346)
 val BrownOutline = Color(0x618A6846)
 val BrownOutlineSoft = Color(0x388A6846)
 val TanOutline = Color(0x4DB5926F)
@@ -70,6 +64,8 @@ val CalendarSelectedEnd = Color(0xFF6E451F)
 val GlassFaintStart = Color(0x29F1E0C2)
 val GlassFaintEnd = Color(0x21DABF93)
 val SectionBorder = Color(0xD9FFFCF7)
+val SectionGlassStart = Color(0x30FFFFFF)
+val SectionGlassEnd = Color(0x2EFCF7EF)
 val TanButtonStart = Color(0xFFF6EDDD)
 val TanButtonEnd = Color(0xFFDAC3A1)
 val TanButtonText = Color(0xFF614024)
@@ -89,6 +85,12 @@ val BrandGradient = Brush.horizontalGradient(
     0.375f to ButtonGradientMid,
     0.908f to ButtonGradientEnd,
 )
+
+/** Faint tan glass fill shared by the translucent controls (dropdowns, switches, glass buttons). */
+val GlassFaint = Brush.horizontalGradient(listOf(GlassFaintStart, GlassFaintEnd))
+
+/** Near-clear fill of the chores form sections. */
+val SectionGlass = Brush.horizontalGradient(listOf(SectionGlassStart, SectionGlassEnd))
 
 /** Paper colour for a sticky note. */
 fun NoteColor.color(): Color = when (this) {

@@ -44,6 +44,7 @@ import com.example.roomie.ui.components.global.RoomieInlineCalendar
 import com.example.roomie.ui.components.global.RoomieTextField
 import com.example.roomie.ui.theme.Background
 import com.example.roomie.ui.theme.Divider
+import com.example.roomie.ui.theme.HeaderCardBorder
 import com.example.roomie.ui.theme.RoomiePreview
 import com.example.roomie.ui.theme.RoomieType
 import com.example.roomie.ui.theme.TextPrimary
@@ -93,7 +94,7 @@ internal fun AddChoreSheet(ui: AddChoreUiState, onEvent: (AddChoreEvent) -> Unit
                     .weight(1f)
                     .imePadding()
                     .verticalScroll(rememberScrollState())
-                    .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp),
+                    .padding(start = 20.dp, end = 20.dp, top = 9.dp, bottom = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 ChoreDetailsSection(ui.form, ui.today, onEvent)
@@ -107,6 +108,9 @@ internal fun AddChoreSheet(ui: AddChoreUiState, onEvent: (AddChoreEvent) -> Unit
                     height = 44.dp,
                     gradient = true,
                     corner = 10.dp,
+                    borderColor = HeaderCardBorder,
+                    borderWidth = 0.7.dp,
+                    disabledAlpha = 0.45f,
                 )
             }
         }
@@ -128,7 +132,7 @@ private fun DragHandle() {
 @Composable
 private fun AddChoreHeader(onClose: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().padding(start = 20.dp, end = 6.dp, top = 3.dp),
+        Modifier.fillMaxWidth().padding(start = 20.dp, end = 6.dp, top = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -152,6 +156,9 @@ private fun ChoreDetailsSection(form: AddChoreForm, today: LocalDate, onEvent: (
                 placeholder = stringResource(R.string.add_chore_name_placeholder),
                 height = 38.dp,
                 textStyle = RoomieType.choreMeta.copy(color = TextPrimary),
+                placeholderColor = TextSecondary,
+                horizontalPadding = 12.dp,
+                borderWidth = 0.7.dp,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 contentDescription = stringResource(R.string.cd_add_chore_name),
             )
@@ -198,6 +205,8 @@ private fun AssignmentSection(ui: AddChoreUiState, onEvent: (AddChoreEvent) -> U
                 height = 44.dp,
                 corner = 10.dp,
                 innerCorner = 7.dp,
+                unselectedWeight = FontWeight.SemiBold,
+                shadow = false,
             )
         }
         Text(

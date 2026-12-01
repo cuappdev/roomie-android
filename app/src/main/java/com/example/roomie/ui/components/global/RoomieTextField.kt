@@ -62,6 +62,9 @@ fun RoomieTextField(
     corner: Dp = 10.dp,
     background: Color = Surface,
     textStyle: TextStyle = RoomieType.input,
+    placeholderColor: Color = Placeholder,
+    horizontalPadding: Dp = 14.dp,
+    borderWidth: Dp = 1.dp,
     suffix: String? = null,
     suffixStyle: TextStyle = RoomieType.body.copy(color = TextSecondary),
     isError: Boolean = false,
@@ -104,12 +107,12 @@ fun RoomieTextField(
                 Modifier
                     .clip(shape)
                     .background(background)
-                    .border(if (focused || isError) 2.dp else 1.dp, borderColor, shape)
-                    .padding(horizontal = 14.dp, vertical = if (singleLine) 0.dp else 12.dp),
+                    .border(if (focused || isError) 2.dp else borderWidth, borderColor, shape)
+                    .padding(horizontal = horizontalPadding, vertical = if (singleLine) 0.dp else 12.dp),
                 verticalAlignment = if (singleLine) Alignment.CenterVertically else Alignment.Top,
             ) {
                 Box(Modifier.weight(1f)) {
-                    if (value.isEmpty()) Text(placeholder, style = textStyle.copy(color = Placeholder))
+                    if (value.isEmpty()) Text(placeholder, style = textStyle.copy(color = placeholderColor))
                     inner()
                 }
                 if (suffix != null) Text(suffix, style = suffixStyle)

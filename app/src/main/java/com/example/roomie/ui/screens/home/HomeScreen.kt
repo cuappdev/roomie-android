@@ -68,7 +68,7 @@ import com.example.roomie.ui.theme.Border
 import com.example.roomie.ui.theme.BrandBrown
 import com.example.roomie.ui.theme.BrownOutlineSoft
 import com.example.roomie.ui.theme.Divider
-import com.example.roomie.ui.theme.GlassLight
+import com.example.roomie.ui.theme.GlassFaint
 import com.example.roomie.ui.theme.Inter
 import com.example.roomie.ui.theme.NoteBlue
 import com.example.roomie.ui.theme.NotePeach
@@ -387,7 +387,7 @@ private fun SettingsGlassButton(onClick: () -> Unit) {
             .padding(bottom = 2.dp)
             .size(38.dp)
             .clip(shape)
-            .background(GlassLight)
+            .background(GlassFaint)
             .border(1.dp, BrownOutlineSoft, shape)
             .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,

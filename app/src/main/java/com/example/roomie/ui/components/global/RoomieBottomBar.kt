@@ -18,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -34,7 +33,6 @@ import com.example.roomie.ui.theme.Background
 import com.example.roomie.ui.theme.NavGlassEnd
 import com.example.roomie.ui.theme.NavGlassStart
 import com.example.roomie.ui.theme.RoomiePreview
-import com.example.roomie.ui.theme.ShadowWarm
 import com.example.roomie.ui.theme.Tan
 import com.example.roomie.ui.theme.WhiteBorderWidth
 
@@ -57,14 +55,8 @@ fun RoomieBottomBar(selected: RoomieTab?, onSelect: (RoomieTab) -> Unit, modifie
     Row(
         modifier
             .fillMaxWidth()
-            .shadow(
-                7.dp,
-                RectangleShape,
-                clip = false,
-                ambientColor = ShadowWarm.copy(alpha = 0.1f),
-                spotColor = ShadowWarm.copy(alpha = 0.1f),
-            )
             .background(Background)
+            .designShadow(RectangleShape, alpha = 0.1f, y = (-3).dp, blur = 7.dp)
             .background(NavGlass)
             .drawBehind {
                 drawLine(Color.White.copy(alpha = 0.85f), Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx())
