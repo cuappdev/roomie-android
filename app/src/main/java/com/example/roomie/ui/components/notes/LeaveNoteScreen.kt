@@ -66,11 +66,7 @@ import java.time.LocalDate
 /** "Leave a Note" is a full page in the design; it replaces the board and keeps the nav bar. */
 @Composable
 internal fun LeaveNoteScreen(ui: LeaveNoteUiState, onEvent: (LeaveNoteEvent) -> Unit) {
-    val form = ui.form
-    var calendarOpen by rememberSaveable { mutableStateOf(false) }
-    val sectionLabel = RoomieType.cardTitle.copy(color = TextSecondary)
     val cancel = { onEvent(LeaveNoteEvent.Cancel) }
-
     BackHandler(onBack = cancel)
 
     Column(
@@ -90,86 +86,9 @@ internal fun LeaveNoteScreen(ui: LeaveNoteUiState, onEvent: (LeaveNoteEvent) -> 
             Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(R.string.leave_note_message), style = sectionLabel)
-                RoomieTextField(
-                    value = form.text,
-                    onValueChange = { onEvent(LeaveNoteEvent.TextChanged(it)) },
-                    placeholder = stringResource(R.string.leave_note_placeholder),
-                    height = null,
-                    minHeight = 72.dp,
-                    textStyle = RoomieType.input.copy(lineHeight = 20.sp),
-                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                    contentDescription = stringResource(R.string.leave_note_message),
-                )
-                if (ui.showCounter) {
-                    Text(
-                        stringResource(R.string.leave_note_counter, form.text.length, NoteRules.MAX_LENGTH),
-                        style = RoomieType.rowMeta,
-                        modifier = Modifier.align(Alignment.End),
-                    )
-                }
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                val dueLabel = stringResource(R.string.leave_note_due_date)
-                val optional = stringResource(R.string.leave_note_optional)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        buildAnnotatedString {
-                            append(dueLabel)
-                            withStyle(SpanStyle(fontSize = 12.sp, fontWeight = FontWeight.Normal)) { append(optional) }
-                        },
-                        style = sectionLabel,
-                        modifier = Modifier.weight(1f),
-                    )
-                    if (form.due != null) {
-                        TextAction(
-                            stringResource(R.string.leave_note_clear),
-                            {
-                                onEvent(LeaveNoteEvent.DueCleared)
-                                calendarOpen = false
-                            },
-                            Modifier.height(24.dp),
-                            style = RoomieType.smallLink,
-                        )
-                    }
-                }
-                DropdownField(
-                    text = form.due?.fullLabel(),
-                    placeholder = stringResource(R.string.leave_note_select_due_date),
-                    expanded = calendarOpen,
-                    onClick = { calendarOpen = !calendarOpen },
-                    contentDescription = stringResource(R.string.cd_add_chore_pick_due_date),
-                )
-                if (calendarOpen) {
-                    RoomieInlineCalendar(selected = form.due, today = ui.today, onPick = {
-                        onEvent(LeaveNoteEvent.DuePicked(it))
-                        calendarOpen = false
-                    })
-                }
-                Text(
-                    stringResource(R.string.leave_note_stays, NoteRules.OLDER_AFTER_DAYS),
-                    style = RoomieType.onboardingNote,
-                )
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                SwitchRow(stringResource(R.string.leave_note_notify), form.notify, onChange = {
-                    onEvent(LeaveNoteEvent.NotifyChanged(it))
-                })
-                SwitchRow(
-                    stringResource(R.string.hold_pin),
-                    form.pin,
-                    onChange = { onEvent(LeaveNoteEvent.PinChanged(it)) },
-                    enabled = !ui.pinsFull || form.pin,
-                    helper = if (ui.pinsFull &&
-                        !form.pin
-                    ) {
-                        stringResource(R.string.notes_pins_full, NoteRules.MAX_PINS)
-                    } else {
-                        null
-                    },
-                )
-            }
+            MessageSection(ui.form.text, ui.showCounter, onTextChange = { onEvent(LeaveNoteEvent.TextChanged(it)) })
+            DueDateSection(ui.form.due, ui.today, onEvent)
+            OptionsSection(ui.form, ui.pinsFull, onEvent)
             PrimaryButton(
                 stringResource(R.string.leave_note_post),
                 { onEvent(LeaveNoteEvent.Post) },
@@ -180,6 +99,102 @@ internal fun LeaveNoteScreen(ui: LeaveNoteUiState, onEvent: (LeaveNoteEvent) -> 
             )
             GlassButton(stringResource(R.string.cancel), cancel)
         }
+    }
+}
+
+private val SectionLabel = RoomieType.cardTitle.copy(color = TextSecondary)
+
+/** "Message": the note text, with a character counter once it gets close to the limit. */
+@Composable
+private fun MessageSection(text: String, showCounter: Boolean, onTextChange: (String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(R.string.leave_note_message), style = SectionLabel)
+        RoomieTextField(
+            value = text,
+            onValueChange = onTextChange,
+            placeholder = stringResource(R.string.leave_note_placeholder),
+            height = null,
+            minHeight = 72.dp,
+            textStyle = RoomieType.input.copy(lineHeight = 20.sp),
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+            contentDescription = stringResource(R.string.leave_note_message),
+        )
+        if (showCounter) {
+            Text(
+                stringResource(R.string.leave_note_counter, text.length, NoteRules.MAX_LENGTH),
+                style = RoomieType.rowMeta,
+                modifier = Modifier.align(Alignment.End),
+            )
+        }
+    }
+}
+
+/** "Due date (optional)": a dropdown that opens a calendar, with Clear once a date is set. */
+@Composable
+private fun DueDateSection(due: LocalDate?, today: LocalDate, onEvent: (LeaveNoteEvent) -> Unit) {
+    var calendarOpen by rememberSaveable { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val dueLabel = stringResource(R.string.leave_note_due_date)
+        val optional = stringResource(R.string.leave_note_optional)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                buildAnnotatedString {
+                    append(dueLabel)
+                    withStyle(SpanStyle(fontSize = 12.sp, fontWeight = FontWeight.Normal)) { append(optional) }
+                },
+                style = SectionLabel,
+                modifier = Modifier.weight(1f),
+            )
+            if (due != null) {
+                TextAction(
+                    stringResource(R.string.leave_note_clear),
+                    {
+                        onEvent(LeaveNoteEvent.DueCleared)
+                        calendarOpen = false
+                    },
+                    Modifier.height(24.dp),
+                    style = RoomieType.smallLink,
+                )
+            }
+        }
+        DropdownField(
+            text = due?.fullLabel(),
+            placeholder = stringResource(R.string.leave_note_select_due_date),
+            expanded = calendarOpen,
+            onClick = { calendarOpen = !calendarOpen },
+            contentDescription = stringResource(R.string.cd_add_chore_pick_due_date),
+        )
+        if (calendarOpen) {
+            RoomieInlineCalendar(
+                selected = due,
+                today = today,
+                onPick = {
+                    onEvent(LeaveNoteEvent.DuePicked(it))
+                    calendarOpen = false
+                },
+            )
+        }
+        Text(stringResource(R.string.leave_note_stays, NoteRules.OLDER_AFTER_DAYS), style = RoomieType.onboardingNote)
+    }
+}
+
+/** "Notify roommates" and "Pin to top"; pinning is disabled (with a reason) when the pins are full. */
+@Composable
+private fun OptionsSection(form: LeaveNoteForm, pinsFull: Boolean, onEvent: (LeaveNoteEvent) -> Unit) {
+    val pinBlocked = pinsFull && !form.pin
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        SwitchRow(
+            stringResource(R.string.leave_note_notify),
+            form.notify,
+            onChange = { onEvent(LeaveNoteEvent.NotifyChanged(it)) },
+        )
+        SwitchRow(
+            stringResource(R.string.hold_pin),
+            form.pin,
+            onChange = { onEvent(LeaveNoteEvent.PinChanged(it)) },
+            enabled = !pinBlocked,
+            helper = if (pinBlocked) stringResource(R.string.notes_pins_full, NoteRules.MAX_PINS) else null,
+        )
     }
 }
 
